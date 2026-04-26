@@ -158,10 +158,10 @@ export default function HomePage() {
             <Image
               src="/Dragon-seal.png"
               alt="OraDao — 神諭之道"
-              width={320}
-              height={320}
+              width={260}
+              height={260}
               priority
-              className="w-[220px] h-[220px] md:w-[320px] md:h-[320px] object-contain drop-shadow-[0_0_40px_rgba(196,152,40,0.35)]"
+              className="w-[200px] h-[200px] md:w-[260px] md:h-[260px] object-contain drop-shadow-[0_0_40px_rgba(196,152,40,0.35)]"
             />
           </div>
           <h1 className="font-cinzel text-cream text-2xl md:text-4xl lg:text-5xl leading-tight mb-6">
