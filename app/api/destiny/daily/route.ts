@@ -98,13 +98,15 @@ export async function GET(request: NextRequest) {
 
     const fortuneText = message.content[0].type === 'text' ? message.content[0].text : '';
 
-    await supabase.from('daily_fortunes').insert({
-      user_id: user.id,
-      date: today,
-      fortune_text: fortuneText,
-      ganzhi: todayGanzhi,
-      created_at: new Date().toISOString(),
-    }).catch(() => {});
+    try {
+      await supabase.from('daily_fortunes').insert({
+        user_id: user.id,
+        date: today,
+        fortune_text: fortuneText,
+        ganzhi: todayGanzhi,
+        created_at: new Date().toISOString(),
+      });
+    } catch { /* non-fatal cache write */ }
 
     return Response.json({ fortune: fortuneText, ganzhi: todayGanzhi, cached: false });
   } catch (error) {

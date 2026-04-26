@@ -33,7 +33,9 @@
       "Bash(vercel --version)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git config   use master@oradao.com for send default mail)",
+      "Bash(vercel --yes)"
     ]
   }
 }

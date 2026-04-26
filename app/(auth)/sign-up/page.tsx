@@ -48,7 +48,8 @@ export default function SignUpPage() {
     // If auto-confirmed (e.g. email confirmation disabled in Supabase)
     if (data.session) {
       // Save name to profile
-      await supabase.from('profiles').update({ name: form.name }).eq('id', data.user!.id);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (supabase as any).from('profiles').update({ name: form.name }).eq('id', data.user!.id);
       setAuthCookie(data.session.access_token);
       window.location.href = '/dashboard';
     }

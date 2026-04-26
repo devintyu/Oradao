@@ -11,7 +11,7 @@ const PROTECTED_PATHS = [
 // Routes only for unauthenticated users
 const AUTH_ONLY_PATHS = ['/sign-in', '/sign-up', '/forgot-password'];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const authCookie = request.cookies.get('oradao_auth')?.value;
   const isAuthenticated = Boolean(authCookie);

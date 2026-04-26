@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { getSupabaseBrowser, signOut } from '@/lib/supabase/client';
+import { db } from '@/lib/supabase/types';
 
 export default function AccountPage() {
   const [portalLoading, setPortalLoading] = useState(false);
@@ -18,12 +19,12 @@ export default function AccountPage() {
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) return;
       setProfile(p => ({ ...p, email: user.email ?? '' }));
-      supabase
+      db(supabase)
         .from('profiles')
         .select('name, birth_date, birth_time, birth_city, subscription_tier')
         .eq('id', user.id)
         .single()
-        .then(({ data }) => {
+        .then(({ data }: { data: Record<string,string>|null }) => {
           if (data) {
             setProfile(p => ({
               ...p,
@@ -44,7 +45,7 @@ export default function AccountPage() {
     const supabase = getSupabaseBrowser();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
-    await supabase.from('profiles').update({ name: profile.name }).eq('id', user.id);
+    await db(supabase).from('profiles').update({ name: profile.name }).eq('id', user.id);
     setSaveMsg('Saved ✓');
     setSaving(false);
     setTimeout(() => setSaveMsg(''), 3000);
@@ -56,7 +57,7 @@ export default function AccountPage() {
     const supabase = getSupabaseBrowser();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
-    await supabase.from('profiles').update({
+    await db(supabase).from('profiles').update({
       birth_date: profile.birthDate || null,
       birth_time: profile.birthTime || null,
       birth_city: profile.birthCity || null,
