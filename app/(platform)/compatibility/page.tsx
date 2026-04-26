@@ -43,7 +43,7 @@ export default function CompatibilityPage() {
                   placeholder="Name"
                   value={state.name}
                   onChange={e => setState(s => ({ ...s, name: e.target.value }))}
-                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold text-sm"
+                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold text-sm"
                 />
                 <input
                   type="date"
@@ -74,7 +74,7 @@ export default function CompatibilityPage() {
           </Link>
         </div>
 
-        <p className="text-center text-[rgba(240,232,212,0.2)] text-xs mt-8">
+        <p className="text-center text-[rgba(240,232,212,0.45)] text-xs mt-8">
           For entertainment and personal reflection purposes only
         </p>
       </div>

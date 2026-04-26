@@ -71,7 +71,7 @@ export default function DashboardPage() {
         <div className="mb-10">
           <div className="font-noto-sc text-jade text-xl mb-1">儀表板</div>
           <h1 className="font-cinzel text-cream text-3xl mb-2">Your Destiny Dashboard</h1>
-          <p className="text-[rgba(240,232,212,0.5)] text-sm">{today}</p>
+          <p className="text-[rgba(240,232,212,0.72)] text-sm">{today}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -94,7 +94,7 @@ export default function DashboardPage() {
               </div>
 
               {fortuneLoading && (
-                <div className="flex items-center gap-3 text-[rgba(240,232,212,0.5)]">
+                <div className="flex items-center gap-3 text-[rgba(240,232,212,0.72)]">
                   <div className="w-4 h-4 border-2 border-gold border-t-transparent rounded-full animate-spin" />
                   <span className="text-sm italic">The Oracle is reading today's stars...</span>
                 </div>
@@ -102,7 +102,7 @@ export default function DashboardPage() {
 
               {fortuneError && !fortuneLoading && (
                 <div>
-                  <p className="text-[rgba(240,232,212,0.5)] text-sm mb-4">{fortuneError}</p>
+                  <p className="text-[rgba(240,232,212,0.72)] text-sm mb-4">{fortuneError}</p>
                   <Link href="/pricing" className="inline-block bg-gold text-deep px-6 py-3 font-cinzel text-sm hover:bg-[#d4a830] transition-all">
                     Subscribe for Daily Fortune →
                   </Link>
@@ -131,7 +131,7 @@ export default function DashboardPage() {
                     <div className="font-noto-sc text-jade text-xs mb-1">{item.chinese}</div>
                     <div className="text-gold text-xl font-semibold mb-1">{item.value}</div>
                     <div className="text-cream text-xs">{item.label}</div>
-                    <div className="text-[rgba(240,232,212,0.3)] text-xs mt-1">{item.note}</div>
+                    <div className="text-[rgba(240,232,212,0.55)] text-xs mt-1">{item.note}</div>
                   </div>
                 ))}
               </div>
@@ -151,7 +151,7 @@ export default function DashboardPage() {
                     <div className="text-gold font-cinzel text-sm w-16 shrink-0">{event.date}</div>
                     <div className="flex-1">
                       <div className="text-cream text-sm font-semibold mb-1">{event.event}</div>
-                      <div className="text-[rgba(240,232,212,0.5)] text-xs">{event.impact}</div>
+                      <div className="text-[rgba(240,232,212,0.72)] text-xs">{event.impact}</div>
                     </div>
                     <div
                       className="text-xs font-cinzel px-2 py-1 rounded-sm"
@@ -193,7 +193,7 @@ export default function DashboardPage() {
             <div className="oracle-card rounded-sm p-6">
               <div className="font-cinzel text-cream text-sm mb-4">Report History</div>
               <div className="text-center py-6">
-                <div className="text-[rgba(240,232,212,0.3)] text-sm">No reports yet</div>
+                <div className="text-[rgba(240,232,212,0.55)] text-sm">No reports yet</div>
                 <Link href="/reading/free" className="inline-block mt-3 text-gold text-sm hover:underline">
                   Get your free reading →
                 </Link>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
             <div className="oracle-card rounded-sm p-6">
               <div className="font-noto-sc text-jade text-lg mb-2 text-center">緣分</div>
               <div className="font-cinzel text-cream text-sm mb-4 text-center">Compatibility Analysis</div>
-              <p className="text-[rgba(240,232,212,0.5)] text-xs text-center mb-4 leading-relaxed">
+              <p className="text-[rgba(240,232,212,0.72)] text-xs text-center mb-4 leading-relaxed">
                 Compare Day Masters and Zi Wei charts with a partner, friend, or business associate.
               </p>
               <Link
@@ -232,7 +232,7 @@ export default function DashboardPage() {
               </Link>
             </div>
 
-            <p className="text-center text-[rgba(240,232,212,0.2)] text-xs">
+            <p className="text-center text-[rgba(240,232,212,0.45)] text-xs">
               For entertainment and personal reflection purposes only
             </p>
           </div>

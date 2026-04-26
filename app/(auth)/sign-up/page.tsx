@@ -81,7 +81,7 @@ export default function SignUpPage() {
       <div className="text-center mb-10">
         <div className="font-noto-sc text-jade text-2xl mb-3">開始旅程</div>
         <h1 className="font-cinzel text-cream text-2xl mb-2">Begin Your Journey</h1>
-        <p className="text-[rgba(240,232,212,0.5)] text-sm">
+        <p className="text-[rgba(240,232,212,0.72)] text-sm">
           Already have an account?{' '}
           <Link href="/sign-in" className="text-gold hover:underline">Sign in</Link>
         </p>
@@ -105,7 +105,7 @@ export default function SignUpPage() {
               value={form.name}
               onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
               placeholder="As the Oracle will address you"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.25)] focus:outline-none focus:border-gold transition-colors text-sm"
+              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
             />
           </div>
 
@@ -119,7 +119,7 @@ export default function SignUpPage() {
               value={form.email}
               onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
               placeholder="your@email.com"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.25)] focus:outline-none focus:border-gold transition-colors text-sm"
+              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
             />
           </div>
 
@@ -134,7 +134,7 @@ export default function SignUpPage() {
               value={form.password}
               onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
               placeholder="Minimum 8 characters"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.25)] focus:outline-none focus:border-gold transition-colors text-sm"
+              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
             />
           </div>
 
@@ -154,7 +154,7 @@ export default function SignUpPage() {
           </button>
         </form>
 
-        <p className="text-center text-[rgba(240,232,212,0.3)] text-xs mt-6 leading-relaxed">
+        <p className="text-center text-[rgba(240,232,212,0.55)] text-xs mt-6 leading-relaxed">
           By creating an account you agree to receive Oracle readings for entertainment purposes only.
         </p>
       </div>

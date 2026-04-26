@@ -12,7 +12,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex-1 flex items-center justify-center px-6 py-12">
         {children}
       </div>
-      <div className="py-4 text-center text-[rgba(240,232,212,0.2)] text-xs border-t border-[rgba(196,152,40,0.08)]">
+      <div className="py-4 text-center text-[rgba(240,232,212,0.45)] text-xs border-t border-[rgba(196,152,40,0.08)]">
         For entertainment and personal reflection purposes only · © OraDao
       </div>
     </div>

@@ -100,7 +100,7 @@ function LoadingOracle({ onComplete }: { onComplete: () => void }) {
             style={{ width: `${progress}%` }}
           />
         </div>
-        <div className="text-[rgba(240,232,212,0.4)] text-sm mt-4">{progress}%</div>
+        <div className="text-[rgba(240,232,212,0.65)] text-sm mt-4">{progress}%</div>
       </div>
     </div>
   );
@@ -126,7 +126,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="font-noto-sc text-gold text-xl">神諭之道</span>
-            <span className="text-[rgba(240,232,212,0.4)] hidden sm:block">|</span>
+            <span className="text-[rgba(240,232,212,0.65)] hidden sm:block">|</span>
             <span className="font-cinzel text-cream text-sm hidden sm:block">OraDao</span>
           </div>
           <div className="flex items-center gap-6">
@@ -193,7 +193,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <p className="text-[rgba(240,232,212,0.3)] text-xs mt-8">
+          <p className="text-[rgba(240,232,212,0.55)] text-xs mt-8">
             For entertainment and personal reflection purposes only
           </p>
         </div>
@@ -315,7 +315,7 @@ export default function HomePage() {
                   <p>Critical Windows • Power Protocol</p>
                 </div>
               </div>
-              <div className="text-[rgba(240,232,212,0.4)] text-xs text-center mt-4 italic">
+              <div className="text-[rgba(240,232,212,0.65)] text-xs text-center mt-4 italic">
                 Neither tradition alone reveals what both together illuminate
               </div>
             </div>
@@ -484,7 +484,7 @@ export default function HomePage() {
                 <div className="border-t border-[rgba(196,152,40,0.1)] pt-4">
                   <div className="text-cream font-semibold text-sm">{t.name}</div>
                   <div className="text-jade text-xs font-noto-sc">{t.dayMaster}</div>
-                  <div className="text-[rgba(240,232,212,0.4)] text-xs">{t.location}</div>
+                  <div className="text-[rgba(240,232,212,0.65)] text-xs">{t.location}</div>
                 </div>
               </div>
             ))}
@@ -542,7 +542,7 @@ export default function HomePage() {
                 <div className="font-cinzel text-cream text-2xl text-center mb-1">{tier.tier}</div>
                 <div className="text-center mb-8">
                   <span className="text-gold text-4xl font-light">{tier.price}</span>
-                  <span className="text-[rgba(240,232,212,0.5)] text-sm">{tier.period}</span>
+                  <span className="text-[rgba(240,232,212,0.72)] text-sm">{tier.period}</span>
                 </div>
                 <ul className="space-y-3 mb-8 flex-1">
                   {tier.features.map((f) => (
@@ -591,7 +591,7 @@ export default function HomePage() {
         >
           Receive Your Free Oracle Reading
         </Link>
-        <p className="text-[rgba(240,232,212,0.3)] text-xs mt-6">No card required. The Oracle speaks freely — once.</p>
+        <p className="text-[rgba(240,232,212,0.55)] text-xs mt-6">No card required. The Oracle speaks freely — once.</p>
       </section>
 
       {/* FOOTER */}
@@ -601,14 +601,14 @@ export default function HomePage() {
             <div className="md:col-span-2">
               <div className="font-noto-sc text-gold text-2xl mb-2">神諭之道</div>
               <div className="font-cinzel text-cream text-sm mb-4">OraDao — Oracle of the West, Way of the East</div>
-              <p className="text-[rgba(240,232,212,0.4)] text-xs leading-relaxed">
+              <p className="text-[rgba(240,232,212,0.65)] text-xs leading-relaxed">
                 For entertainment and personal reflection purposes only. OraDao readings are not professional advice,
                 and should not replace medical, legal, financial, or psychological consultation.
               </p>
             </div>
             <div>
               <div className="font-cinzel text-cream text-sm mb-4">Explore</div>
-              <ul className="space-y-2 text-[rgba(240,232,212,0.5)] text-sm">
+              <ul className="space-y-2 text-[rgba(240,232,212,0.72)] text-sm">
                 <li><Link href="/reading/free" className="hover:text-gold transition-colors">Free Reading</Link></li>
                 <li><Link href="/pricing" className="hover:text-gold transition-colors">Pricing</Link></li>
                 <li><Link href="/about" className="hover:text-gold transition-colors">About OraDao</Link></li>
@@ -616,14 +616,14 @@ export default function HomePage() {
             </div>
             <div>
               <div className="font-cinzel text-cream text-sm mb-4">Wisdom</div>
-              <ul className="space-y-2 text-[rgba(240,232,212,0.5)] text-sm">
+              <ul className="space-y-2 text-[rgba(240,232,212,0.72)] text-sm">
                 <li><span className="font-noto-sc">八字</span> — Ba Zi</li>
                 <li><span className="font-noto-sc">五行</span> — Wu Xing</li>
                 <li><span className="font-noto-sc">大運</span> — Da Yun</li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-[rgba(196,152,40,0.1)] pt-6 text-center text-[rgba(240,232,212,0.3)] text-xs">
+          <div className="border-t border-[rgba(196,152,40,0.1)] pt-6 text-center text-[rgba(240,232,212,0.55)] text-xs">
             © {new Date().getFullYear()} OraDao. For entertainment and personal reflection purposes only.
           </div>
         </div>

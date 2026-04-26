@@ -110,22 +110,22 @@ export default function AccountPage() {
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-[rgba(240,232,212,0.5)] text-xs mb-1 font-cinzel">NAME</label>
+                <label className="block text-[rgba(240,232,212,0.72)] text-xs mb-1 font-cinzel">NAME</label>
                 <input
                   type="text"
                   value={profile.name}
                   onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}
                   placeholder="Your name"
-                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold text-sm"
+                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold text-sm"
                 />
               </div>
               <div>
-                <label className="block text-[rgba(240,232,212,0.5)] text-xs mb-1 font-cinzel">EMAIL</label>
+                <label className="block text-[rgba(240,232,212,0.72)] text-xs mb-1 font-cinzel">EMAIL</label>
                 <input
                   type="email"
                   value={profile.email}
                   disabled
-                  className="w-full bg-[rgba(196,152,40,0.02)] border border-[rgba(196,152,40,0.1)] rounded-sm px-4 py-3 text-[rgba(240,232,212,0.4)] text-sm cursor-not-allowed"
+                  className="w-full bg-[rgba(196,152,40,0.02)] border border-[rgba(196,152,40,0.1)] rounded-sm px-4 py-3 text-[rgba(240,232,212,0.65)] text-sm cursor-not-allowed"
                 />
               </div>
               <button
@@ -140,10 +140,10 @@ export default function AccountPage() {
 
           <div className="oracle-card rounded-sm p-6">
             <div className="font-cinzel text-cream text-sm mb-2">Birth Data</div>
-            <p className="text-[rgba(240,232,212,0.4)] text-xs mb-4">Used to calculate your Four Pillars and Western charts.</p>
+            <p className="text-[rgba(240,232,212,0.65)] text-xs mb-4">Used to calculate your Four Pillars and Western charts.</p>
             <div className="grid grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-[rgba(240,232,212,0.5)] text-xs mb-1 font-cinzel">BIRTH DATE</label>
+                <label className="block text-[rgba(240,232,212,0.72)] text-xs mb-1 font-cinzel">BIRTH DATE</label>
                 <input
                   type="date"
                   value={profile.birthDate}
@@ -152,7 +152,7 @@ export default function AccountPage() {
                 />
               </div>
               <div>
-                <label className="block text-[rgba(240,232,212,0.5)] text-xs mb-1 font-cinzel">BIRTH TIME</label>
+                <label className="block text-[rgba(240,232,212,0.72)] text-xs mb-1 font-cinzel">BIRTH TIME</label>
                 <input
                   type="time"
                   value={profile.birthTime}
@@ -166,7 +166,7 @@ export default function AccountPage() {
               value={profile.birthCity}
               onChange={e => setProfile(p => ({ ...p, birthCity: e.target.value }))}
               placeholder="Birth city (e.g. New York, Singapore)"
-              className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold text-sm mb-4"
+              className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold text-sm mb-4"
             />
             <button
               onClick={handleSaveBirthData}
@@ -179,7 +179,7 @@ export default function AccountPage() {
 
           <div className="oracle-card rounded-sm p-6">
             <div className="font-cinzel text-cream text-sm mb-2">Subscription</div>
-            <div className="text-[rgba(240,232,212,0.5)] text-sm mb-4">Manage your subscription, update payment method, or cancel.</div>
+            <div className="text-[rgba(240,232,212,0.72)] text-sm mb-4">Manage your subscription, update payment method, or cancel.</div>
             <button
               onClick={openBillingPortal}
               disabled={portalLoading}
@@ -193,14 +193,14 @@ export default function AccountPage() {
             <div className="font-cinzel text-cream text-sm mb-2">Sign Out</div>
             <button
               onClick={signOut}
-              className="text-[rgba(240,232,212,0.5)] text-sm hover:text-cream transition-colors"
+              className="text-[rgba(240,232,212,0.72)] text-sm hover:text-cream transition-colors"
             >
               Sign out of OraDao
             </button>
           </div>
         </div>
 
-        <p className="text-center text-[rgba(240,232,212,0.2)] text-xs mt-10">
+        <p className="text-center text-[rgba(240,232,212,0.45)] text-xs mt-10">
           For entertainment and personal reflection purposes only
         </p>
       </div>

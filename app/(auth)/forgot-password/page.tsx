@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
       <div className="text-center mb-10">
         <div className="font-noto-sc text-jade text-2xl mb-3">重置密碼</div>
         <h1 className="font-cinzel text-cream text-2xl mb-2">Reset Password</h1>
-        <p className="text-[rgba(240,232,212,0.5)] text-sm">
+        <p className="text-[rgba(240,232,212,0.72)] text-sm">
           <Link href="/sign-in" className="text-gold hover:underline">← Back to sign in</Link>
         </p>
       </div>
@@ -78,7 +78,7 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="your@email.com"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.25)] focus:outline-none focus:border-gold transition-colors text-sm"
+              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
             />
           </div>
 

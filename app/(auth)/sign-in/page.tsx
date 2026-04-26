@@ -77,7 +77,7 @@ function SignInForm() {
           </p>
           <button
             onClick={() => { setMagicSent(false); setError(''); }}
-            className="text-[rgba(240,232,212,0.4)] hover:text-gold text-sm transition-colors"
+            className="text-[rgba(240,232,212,0.65)] hover:text-gold text-sm transition-colors"
           >
             Try a different email
           </button>
@@ -91,7 +91,7 @@ function SignInForm() {
       <div className="text-center mb-10">
         <div className="font-noto-sc text-jade text-2xl mb-3">歡迎回來</div>
         <h1 className="font-cinzel text-cream text-2xl mb-2">Welcome Back</h1>
-        <p className="text-[rgba(240,232,212,0.5)] text-sm">
+        <p className="text-[rgba(240,232,212,0.72)] text-sm">
           New here?{' '}
           <Link href="/sign-up" className="text-gold hover:underline">Create an account</Link>
         </p>
@@ -115,7 +115,7 @@ function SignInForm() {
               value={form.email}
               onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
               placeholder="your@email.com"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.25)] focus:outline-none focus:border-gold transition-colors text-sm"
+              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
             />
           </div>
 
@@ -134,7 +134,7 @@ function SignInForm() {
               value={form.password}
               onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
               placeholder="Your password"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.25)] focus:outline-none focus:border-gold transition-colors text-sm"
+              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
             />
           </div>
 
@@ -157,7 +157,7 @@ function SignInForm() {
         {/* Divider */}
         <div className="flex items-center gap-4 my-6">
           <div className="flex-1 h-px bg-[rgba(196,152,40,0.15)]" />
-          <span className="text-[rgba(240,232,212,0.3)] text-xs">or</span>
+          <span className="text-[rgba(240,232,212,0.55)] text-xs">or</span>
           <div className="flex-1 h-px bg-[rgba(196,152,40,0.15)]" />
         </div>
 
@@ -177,7 +177,7 @@ function SignInForm() {
           )}
         </button>
 
-        <p className="text-center text-[rgba(240,232,212,0.25)] text-xs mt-5">
+        <p className="text-center text-[rgba(240,232,212,0.72)] text-xs mt-5">
           No password needed with a magic link — just click the email we send.
         </p>
       </div>

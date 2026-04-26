@@ -124,9 +124,9 @@ export default function PricingPage() {
               <div className="font-cinzel text-cream text-2xl text-center mb-1">{tier.tier}</div>
               <div className="text-center mb-2">
                 <span className="text-gold text-4xl font-light">{tier.price}</span>
-                <span className="text-[rgba(240,232,212,0.5)] text-sm">{tier.period}</span>
+                <span className="text-[rgba(240,232,212,0.72)] text-sm">{tier.period}</span>
               </div>
-              <p className="text-[rgba(240,232,212,0.5)] text-xs text-center mb-8">{tier.description}</p>
+              <p className="text-[rgba(240,232,212,0.72)] text-xs text-center mb-8">{tier.description}</p>
 
               <ul className="space-y-3 mb-8 flex-1">
                 {tier.features.map((f) => (
@@ -135,8 +135,8 @@ export default function PricingPage() {
                   </li>
                 ))}
                 {tier.notIncluded.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-[rgba(240,232,212,0.3)] line-through">
-                    <span className="text-[rgba(240,232,212,0.2)] text-xs mt-1">◇</span>{f}
+                  <li key={f} className="flex items-start gap-2 text-sm text-[rgba(240,232,212,0.55)] line-through">
+                    <span className="text-[rgba(240,232,212,0.45)] text-xs mt-1">◇</span>{f}
                   </li>
                 ))}
               </ul>
@@ -201,7 +201,7 @@ export default function PricingPage() {
           ))}
         </div>
 
-        <p className="text-center text-[rgba(240,232,212,0.3)] text-xs">
+        <p className="text-center text-[rgba(240,232,212,0.55)] text-xs">
           For entertainment and personal reflection purposes only. © OraDao
         </p>
       </div>

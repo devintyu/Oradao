@@ -81,7 +81,7 @@ function WuXingWheel({ balance }: { balance: Record<string, number> }) {
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="text-gold text-xs font-cinzel text-center">
           <div>五行</div>
-          <div className="text-[rgba(240,232,212,0.5)]">Wu Xing</div>
+          <div className="text-[rgba(240,232,212,0.72)]">Wu Xing</div>
         </div>
       </div>
     </div>
@@ -190,7 +190,7 @@ export default function FreeReadingPage() {
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                   placeholder="As the Oracle will address you"
-                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold transition-colors"
+                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export default function FreeReadingPage() {
                   value={form.birthCity}
                   onChange={e => setForm(f => ({ ...f, birthCity: e.target.value }))}
                   placeholder="City of birth (for Rising Sign accuracy)"
-                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold transition-colors"
+                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors"
                 />
               </div>
 
@@ -241,7 +241,7 @@ export default function FreeReadingPage() {
                   value={form.email}
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                   placeholder="The Oracle will send your reading here"
-                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold transition-colors"
+                  className="w-full bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors"
                 />
               </div>
 
@@ -271,13 +271,13 @@ export default function FreeReadingPage() {
                 className={`w-full py-4 font-cinzel text-lg font-bold transition-all duration-300 ${
                   isFormValid
                     ? 'bg-gold text-deep hover:bg-[#d4a830] hover:scale-[1.01]'
-                    : 'bg-[rgba(196,152,40,0.2)] text-[rgba(240,232,212,0.3)] cursor-not-allowed'
+                    : 'bg-[rgba(196,152,40,0.2)] text-[rgba(240,232,212,0.55)] cursor-not-allowed'
                 }`}
               >
                 The Oracle Awaits →
               </button>
 
-              <p className="text-center text-[rgba(240,232,212,0.3)] text-xs">
+              <p className="text-center text-[rgba(240,232,212,0.55)] text-xs">
                 Free reading (3 per IP/24h) · For entertainment purposes only
               </p>
             </div>
@@ -292,14 +292,14 @@ export default function FreeReadingPage() {
               <div className="text-cream text-xl mb-3 italic min-h-[2rem] transition-all duration-700">
                 {LOADING_STEPS[loadingText]}
               </div>
-              <div className="text-[rgba(240,232,212,0.5)] text-sm mb-10">Consulting both traditions for {form.name}...</div>
+              <div className="text-[rgba(240,232,212,0.72)] text-sm mb-10">Consulting both traditions for {form.name}...</div>
               <div className="w-full h-1 bg-[rgba(196,152,40,0.1)] rounded-full overflow-hidden mb-3">
                 <div
                   className="h-full bg-gradient-to-r from-jade to-gold transition-all duration-100 rounded-full"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <div className="text-[rgba(240,232,212,0.4)] text-sm">{progress}%</div>
+              <div className="text-[rgba(240,232,212,0.65)] text-sm">{progress}%</div>
             </div>
           </div>
         )}
@@ -310,14 +310,14 @@ export default function FreeReadingPage() {
             <div className="text-center mb-12">
               <div className="font-noto-sc text-gold text-3xl mb-3">神諭已降</div>
               <h1 className="font-cinzel text-cream text-2xl mb-2">The Oracle Has Spoken, {form.name}</h1>
-              <p className="text-[rgba(240,232,212,0.5)] text-sm">For entertainment and personal reflection purposes only</p>
+              <p className="text-[rgba(240,232,212,0.72)] text-sm">For entertainment and personal reflection purposes only</p>
             </div>
 
             {/* Chart Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
               {/* Day Master */}
               <div className="oracle-card rounded-sm p-6 text-center">
-                <div className="text-[rgba(240,232,212,0.5)] text-xs font-cinzel mb-3">DAY MASTER 日主</div>
+                <div className="text-[rgba(240,232,212,0.72)] text-xs font-cinzel mb-3">DAY MASTER 日主</div>
                 <div
                   className="text-6xl font-noto-sc font-bold mb-2"
                   style={{ color: ELEMENT_COLORS[result.partialProfile.dayMaster.element] ?? '#C49828' }}
@@ -330,25 +330,25 @@ export default function FreeReadingPage() {
 
               {/* Wu Xing */}
               <div className="oracle-card rounded-sm p-6">
-                <div className="text-[rgba(240,232,212,0.5)] text-xs font-cinzel mb-4 text-center">五行 WU XING BALANCE</div>
+                <div className="text-[rgba(240,232,212,0.72)] text-xs font-cinzel mb-4 text-center">五行 WU XING BALANCE</div>
                 <WuXingWheel balance={result.partialProfile.wuXingBalance} />
               </div>
 
               {/* Current Da Yun */}
               <div className="oracle-card rounded-sm p-6 text-center">
-                <div className="text-[rgba(240,232,212,0.5)] text-xs font-cinzel mb-3">CURRENT DA YUN 大運</div>
+                <div className="text-[rgba(240,232,212,0.72)] text-xs font-cinzel mb-3">CURRENT DA YUN 大運</div>
                 {result.partialProfile.currentDaYun ? (
                   <>
                     <div className="text-gold font-noto-sc text-4xl mb-2">
                       {result.partialProfile.currentDaYun.stem}{result.partialProfile.currentDaYun.branch}
                     </div>
                     <div className="text-cream">{result.partialProfile.currentDaYun.element} Cycle</div>
-                    <div className="text-[rgba(240,232,212,0.5)] text-xs mt-2">
+                    <div className="text-[rgba(240,232,212,0.72)] text-xs mt-2">
                       Until {result.partialProfile.currentDaYun.endYear}
                     </div>
                   </>
                 ) : (
-                  <div className="text-[rgba(240,232,212,0.5)]">Initiating</div>
+                  <div className="text-[rgba(240,232,212,0.72)]">Initiating</div>
                 )}
               </div>
             </div>
@@ -377,7 +377,7 @@ export default function FreeReadingPage() {
                       <div className="font-cinzel text-cream text-sm">{section.title}</div>
                       <span className="text-gold text-lg">🔒</span>
                     </div>
-                    <div className="blur-locked text-[rgba(240,232,212,0.5)] text-sm leading-relaxed">
+                    <div className="blur-locked text-[rgba(240,232,212,0.72)] text-sm leading-relaxed">
                       {section.preview} The Oracle has prepared detailed intelligence on this aspect of your chart, including specific timing windows and actionable protocols...
                     </div>
                   </div>
@@ -406,7 +406,7 @@ export default function FreeReadingPage() {
                   Subscribe from $19/month →
                 </Link>
               </div>
-              <p className="text-[rgba(240,232,212,0.3)] text-xs mt-6">For entertainment and personal reflection purposes only</p>
+              <p className="text-[rgba(240,232,212,0.55)] text-xs mt-6">For entertainment and personal reflection purposes only</p>
             </div>
 
             {/* Save Reading / Create Account */}

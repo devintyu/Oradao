@@ -141,9 +141,9 @@ export default function OracleChatPage() {
             <div className="oracle-card rounded-sm px-3 py-1 text-sm flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-jade animate-pulse" />
               <span className="text-jade text-xs font-cinzel">Oracle Active</span>
-              <span className="text-[rgba(240,232,212,0.4)] text-xs ml-2">{formatTime(sessionSeconds)}</span>
+              <span className="text-[rgba(240,232,212,0.65)] text-xs ml-2">{formatTime(sessionSeconds)}</span>
             </div>
-            <Link href="/dashboard" className="text-[rgba(240,232,212,0.5)] hover:text-gold text-sm transition-colors">
+            <Link href="/dashboard" className="text-[rgba(240,232,212,0.72)] hover:text-gold text-sm transition-colors">
               Dashboard
             </Link>
           </div>
@@ -156,7 +156,7 @@ export default function OracleChatPage() {
           <span className="text-jade font-cinzel whitespace-nowrap">YOUR CONTEXT:</span>
           <span className="text-[rgba(240,232,212,0.6)] whitespace-nowrap">Current Da Yun — awaiting your chart</span>
           <span className="text-[rgba(196,152,40,0.3)]">|</span>
-          <span className="text-[rgba(240,232,212,0.4)] whitespace-nowrap">Oracle Chat — subscription required for full access</span>
+          <span className="text-[rgba(240,232,212,0.65)] whitespace-nowrap">Oracle Chat — subscription required for full access</span>
         </div>
       </div>
 
@@ -167,7 +167,7 @@ export default function OracleChatPage() {
             <div className="text-center py-16">
               <div className="font-noto-sc text-gold text-5xl mb-6 animate-float">神諭</div>
               <h2 className="font-cinzel text-cream text-xl mb-4">The Oracle Awaits Your Question</h2>
-              <p className="text-[rgba(240,232,212,0.5)] text-sm mb-12 max-w-md mx-auto leading-relaxed">
+              <p className="text-[rgba(240,232,212,0.72)] text-sm mb-12 max-w-md mx-auto leading-relaxed">
                 The Oracle holds your complete destiny chart in awareness. Ask anything about timing, wealth, love, career, or your deeper purpose.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
@@ -181,7 +181,7 @@ export default function OracleChatPage() {
                   </button>
                 ))}
               </div>
-              <p className="text-[rgba(240,232,212,0.25)] text-xs mt-8">
+              <p className="text-[rgba(240,232,212,0.72)] text-xs mt-8">
                 For entertainment and personal reflection purposes only
               </p>
             </div>
@@ -204,7 +204,7 @@ export default function OracleChatPage() {
                 >
                   <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                 </div>
-                <div className={`text-[rgba(240,232,212,0.3)] text-xs mt-2 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}>
+                <div className={`text-[rgba(240,232,212,0.55)] text-xs mt-2 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}>
                   {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function OracleChatPage() {
                         />
                       ))}
                     </div>
-                    <span className="text-[rgba(240,232,212,0.4)] text-xs italic">The Oracle contemplates...</span>
+                    <span className="text-[rgba(240,232,212,0.65)] text-xs italic">The Oracle contemplates...</span>
                   </div>
                 )}
               </div>
@@ -255,7 +255,7 @@ export default function OracleChatPage() {
               onKeyDown={handleKeyDown}
               placeholder="Ask the Oracle anything... (Enter to send)"
               rows={1}
-              className="flex-1 bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.3)] focus:outline-none focus:border-gold transition-colors resize-none text-sm leading-relaxed"
+              className="flex-1 bg-[rgba(196,152,40,0.05)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors resize-none text-sm leading-relaxed"
               style={{ maxHeight: '120px', overflowY: 'auto' }}
             />
             <button
@@ -272,7 +272,7 @@ export default function OracleChatPage() {
               </svg>
             </button>
           </div>
-          <p className="text-center text-[rgba(240,232,212,0.2)] text-xs mt-2">
+          <p className="text-center text-[rgba(240,232,212,0.45)] text-xs mt-2">
             For entertainment and personal reflection purposes only · Subscription required
           </p>
         </div>

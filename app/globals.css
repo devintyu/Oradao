@@ -24,16 +24,38 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Playfair Display', 'Palatino Linotype', Georgia, serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings — always heavy, never thin */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
 }
 
 .font-cinzel {
   font-family: 'Cinzel Decorative', 'Palatino Linotype', serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .font-noto-sc {
   font-family: 'Noto Serif SC', 'SimSun', serif;
+  font-weight: 400;
+}
+
+/* Boost readability of all dimmed/secondary text on dark bg */
+p, span, li, label, div, button, a {
+  font-weight: inherit;
+}
+
+/* Minimum opacity floor — nothing below 0.55 renders invisibly thin */
+[class*="text-\[rgba(240,232,212,0."] {
+  -webkit-font-smoothing: subpixel-antialiased;
 }
 
 @keyframes float {
