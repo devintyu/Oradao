@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(mkdir -p lib/bazi lib/western lib/fusion lib/prompts)",
+      "Bash(mkdir -p app/api/destiny/free-reading app/api/destiny/full-report app/api/destiny/oracle app/api/destiny/daily)",
+      "Bash(mkdir -p app/api/stripe/checkout app/api/stripe/webhook app/api/stripe/portal)",
+      "Bash(mkdir -p \"app/\\(marketing\\)/about\" \"app/\\(marketing\\)/pricing\")",
+      "Bash(mkdir -p \"app/\\(platform\\)/dashboard\" \"app/\\(platform\\)/reading/free\" \"app/\\(platform\\)/reading/oracle\" \"app/\\(platform\\)/compatibility\" \"app/\\(platform\\)/account\")",
+      "Bash(touch lib/bazi/calculator.ts lib/western/planets.ts lib/fusion/synthesizer.ts lib/prompts/free-hook.ts lib/prompts/full-report.ts lib/prompts/oracle-chat.ts lib/prompts/daily-fortune.ts)",
+      "Bash(touch app/api/destiny/free-reading/route.ts app/api/destiny/full-report/route.ts app/api/destiny/oracle/route.ts app/api/destiny/daily/route.ts)",
+      "Bash(touch app/api/stripe/checkout/route.ts app/api/stripe/webhook/route.ts app/api/stripe/portal/route.ts)",
+      "Bash(touch \"app/\\(marketing\\)/about/page.tsx\" \"app/\\(marketing\\)/pricing/page.tsx\")",
+      "Bash(touch \"app/\\(platform\\)/dashboard/page.tsx\" \"app/\\(platform\\)/reading/free/page.tsx\" \"app/\\(platform\\)/reading/oracle/page.tsx\" \"app/\\(platform\\)/compatibility/page.tsx\" \"app/\\(platform\\)/account/page.tsx\")",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000 -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/reading/free -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/pricing -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/about -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/dashboard -o /dev/null -w \"%{http_code}\")",
+      "Bash(node -e \"const {createClient} = require\\('@supabase/supabase-js'\\); console.log\\('supabase ok'\\)\")",
+      "Bash(curl -s http://localhost:3000/sign-in -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/sign-up -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3000/forgot-password -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s \"http://localhost:3000/sign-in\")",
+      "Bash(node -e ' *)",
+      "Bash(psql --version)",
+      "Bash(node -e \"require\\('pg'\\)\")",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/destiny/free-reading -H 'Content-Type: application/json' -d '{ *)",
+      "Bash(npm uninstall *)",
+      "Bash(git status *)",
+      "Bash(vercel --version)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
