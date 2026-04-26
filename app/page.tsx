@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 
 const CHINESE_ZODIAC = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
@@ -153,8 +154,15 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(61,139,111,0.04)_0%,_transparent_50%)]" />
 
         <div className="relative z-10 text-center max-w-5xl mx-auto">
-          <div className="font-noto-sc text-gold text-5xl md:text-7xl mb-4 animate-float">
-            神諭之道
+          <div className="flex justify-center mb-6 animate-float">
+            <Image
+              src="/Dragon-seal.png"
+              alt="OraDao — 神諭之道"
+              width={320}
+              height={320}
+              priority
+              className="w-[220px] h-[220px] md:w-[320px] md:h-[320px] object-contain drop-shadow-[0_0_40px_rgba(196,152,40,0.35)]"
+            />
           </div>
           <h1 className="font-cinzel text-cream text-2xl md:text-4xl lg:text-5xl leading-tight mb-6">
             The Oracle Speaks in<br />

@@ -5,10 +5,28 @@ export const metadata: Metadata = {
   title: 'OraDao — 神諭之道 | East × West Destiny Intelligence',
   description: 'The Oracle of the West meets the Way of the East. Receive your complete destiny reading through the fusion of Ba Zi and Western Astrology.',
   keywords: 'ba zi, four pillars, western astrology, destiny reading, chinese astrology, oracle',
+  icons: {
+    icon: '/Dragon-seal.png',
+    apple: '/Dragon-seal.png',
+  },
   openGraph: {
     title: 'OraDao — 神諭之道',
     description: 'Premium East × West Destiny Intelligence Platform',
     siteName: 'OraDao',
+    images: [
+      {
+        url: '/Dragon-seal.png',
+        width: 1254,
+        height: 1254,
+        alt: 'OraDao — 神諭之道',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'OraDao — 神諭之道',
+    description: 'Premium East × West Destiny Intelligence Platform',
+    images: ['/Dragon-seal.png'],
   },
 };
 
