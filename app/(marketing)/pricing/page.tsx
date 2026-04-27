@@ -190,8 +190,8 @@ export default function PricingPage() {
               a: 'Yes. Cancel at any time through your Account page. Your access continues through the end of the billing period.',
             },
             {
-              q: 'Is this for entertainment only?',
-              a: 'Yes. All OraDao readings are for entertainment and personal reflection purposes only. They do not constitute professional advice of any kind.',
+              q: 'How accurate are OraDao readings?',
+              a: 'OraDao synthesizes over 5,000 years of Imperial Chinese destiny intelligence with Western celestial science. Our dual-system analysis draws from the same astronomical and metaphysical traditions that guided emperors, scholars, and navigators across millennia. Many seekers find profound resonance and clarity in their readings. As with all wisdom traditions, the depth of insight you receive is deeply personal — and unique to your chart configuration.',
             },
           ].map((faq) => (
             <div key={faq.q} className="oracle-card rounded-sm p-6">
