@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { getSupabaseBrowser } from '@/lib/supabase/client';
-
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,15 +13,21 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     setError('');
 
-    const supabase = getSupabaseBrowser();
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback?type=recovery`,
-    });
-
-    if (resetError) {
-      setError(resetError.message);
-    } else {
-      setSent(true);
+    try {
+      // Call our own API which uses Resend — bypasses Supabase email rate limits
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error ?? 'Something went wrong. Please try again.');
+      } else {
+        setSent(true);
+      }
+    } catch {
+      setError('Something went wrong. Please try again.');
     }
     setLoading(false);
   };
