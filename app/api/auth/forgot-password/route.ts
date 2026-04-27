@@ -4,7 +4,6 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-// Use service role to generate reset link — bypasses Supabase email rate limits
 function getSupabaseAdmin() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -16,35 +15,30 @@ function getSupabaseAdmin() {
 export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json();
-
     if (!email?.trim()) {
       return Response.json({ error: 'Email is required.' }, { status: 400 });
     }
 
+    const cleanEmail = email.trim().toLowerCase();
     const supabase = getSupabaseAdmin();
 
-    // Generate reset link via admin API — no email sent by Supabase
+    // Generate OTP token — no redirectTo needed, no Supabase redirect URL validation
     const { data, error } = await supabase.auth.admin.generateLink({
       type: 'recovery',
-      email: email.trim().toLowerCase(),
-      options: {
-        // Point directly to reset-password — no callback needed, page handles code exchange
-        redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/reset-password`,
-      },
+      email: cleanEmail,
     });
 
-    if (error) {
-      // Don't reveal whether email exists — always return success to prevent enumeration
-      console.error('Generate reset link error:', error.message);
+    if (error || !data?.properties?.email_otp) {
+      console.error('Generate OTP error:', error?.message);
+      // Always return success — never reveal whether email exists
       return Response.json({ success: true });
     }
 
-    const resetUrl = data?.properties?.action_link;
-    if (!resetUrl) {
-      return Response.json({ success: true });
-    }
+    // Build our own reset URL with the OTP token — completely bypasses Supabase redirects
+    const token = data.properties.email_otp;
+    const encodedEmail = encodeURIComponent(cleanEmail);
+    const resetUrl = `https://oradao.com/reset-password?token=${encodeURIComponent(token)}&email=${encodedEmail}`;
 
-    // Send via Resend — no rate limits
     await resend.emails.send({
       from: process.env.EMAIL_FROM ?? 'oracle@oradao.com',
       to: email,
@@ -90,9 +84,8 @@ export async function POST(request: NextRequest) {
     });
 
     return Response.json({ success: true });
-  } catch (error) {
-    console.error('Forgot password error:', error);
-    // Always return success — never reveal server errors to prevent user enumeration
+  } catch (err) {
+    console.error('Forgot password error:', err);
     return Response.json({ success: true });
   }
 }

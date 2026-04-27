@@ -7,34 +7,51 @@ import { getSupabaseBrowser, setAuthCookie } from '@/lib/supabase/client';
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
+  // OTP flow: ?token=xxx&email=xxx (our custom flow — no Supabase redirect involved)
+  // Code flow: ?code=xxx (fallback for any Supabase-native links)
+  const token = searchParams.get('token');
+  const email = searchParams.get('email');
   const code = searchParams.get('code');
 
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [loading, setLoading] = useState(false);
-  const [exchanging, setExchanging] = useState(true);
+  const [verifying, setVerifying] = useState(true);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
 
-  // Exchange the recovery code client-side so Supabase browser SDK
-  // has an active session before we call updateUser
   useEffect(() => {
-    if (!code) {
-      setError('Invalid reset link. Please request a new one.');
-      setExchanging(false);
-      return;
-    }
-
     const supabase = getSupabaseBrowser();
-    supabase.auth.exchangeCodeForSession(code).then(({ data, error: err }) => {
-      if (err || !data.session) {
-        setError('Reset link has expired or already been used. Please request a new one.');
-      } else {
-        setAuthCookie(data.session.access_token);
-      }
-      setExchanging(false);
-    });
-  }, [code]);
+
+    if (token && email) {
+      // OTP verification — completely bypasses Supabase redirect URL validation
+      supabase.auth.verifyOtp({
+        email: decodeURIComponent(email),
+        token,
+        type: 'recovery',
+      }).then(({ data, error: err }) => {
+        if (err || !data.session) {
+          setError('Reset link has expired or already been used. Please request a new one.');
+        } else {
+          setAuthCookie(data.session.access_token);
+        }
+        setVerifying(false);
+      });
+    } else if (code) {
+      // Fallback: PKCE code exchange (Supabase-native links)
+      supabase.auth.exchangeCodeForSession(code).then(({ data, error: err }) => {
+        if (err || !data.session) {
+          setError('Reset link has expired or already been used. Please request a new one.');
+        } else {
+          setAuthCookie(data.session.access_token);
+        }
+        setVerifying(false);
+      });
+    } else {
+      setError('Invalid reset link. Please request a new one.');
+      setVerifying(false);
+    }
+  }, [token, email, code]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,18 +106,16 @@ function ResetPasswordForm() {
       </div>
 
       <div className="oracle-card rounded-sm p-8">
-        {/* Exchanging code state */}
-        {exchanging && (
-          <div className="flex items-center justify-center gap-3 py-6">
+        {verifying && (
+          <div className="flex items-center justify-center gap-3 py-8">
             <div className="w-5 h-5 border-2 border-gold border-t-transparent rounded-full animate-spin" />
-            <span className="text-[rgba(240,232,212,0.7)] text-sm italic">Verifying your reset link...</span>
+            <span className="text-[rgba(240,232,212,0.72)] text-sm italic">Verifying your reset link...</span>
           </div>
         )}
 
-        {/* Error state — expired or invalid link */}
-        {!exchanging && error && !password && (
+        {!verifying && error && (
           <div>
-            <div className="bg-[rgba(194,90,42,0.1)] border border-[rgba(194,90,42,0.3)] rounded-sm p-4 mb-6 text-[#C25A2A] text-sm text-center">
+            <div className="bg-[rgba(194,90,42,0.1)] border border-[rgba(194,90,42,0.3)] rounded-sm p-4 mb-6 text-[#C25A2A] text-sm text-center leading-relaxed">
               {error}
             </div>
             <Link
@@ -112,15 +127,8 @@ function ResetPasswordForm() {
           </div>
         )}
 
-        {/* Password form — only show after successful code exchange */}
-        {!exchanging && !error && (
+        {!verifying && !error && (
           <form onSubmit={handleSubmit} className="space-y-5">
-            {error && (
-              <div className="bg-[rgba(194,90,42,0.1)] border border-[rgba(194,90,42,0.3)] rounded-sm p-4 text-[#C25A2A] text-sm text-center">
-                {error}
-              </div>
-            )}
-
             <div>
               <label className="block text-[rgba(240,232,212,0.7)] text-xs font-cinzel mb-2 tracking-wider">
                 NEW PASSWORD
@@ -135,7 +143,6 @@ function ResetPasswordForm() {
                 className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors text-sm"
               />
             </div>
-
             <div>
               <label className="block text-[rgba(240,232,212,0.7)] text-xs font-cinzel mb-2 tracking-wider">
                 CONFIRM PASSWORD
@@ -149,7 +156,6 @@ function ResetPasswordForm() {
                 className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors text-sm"
               />
             </div>
-
             <button
               type="submit"
               disabled={loading}
