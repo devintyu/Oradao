@@ -1,39 +1,45 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { getSupabaseBrowser, setAuthCookie } from '@/lib/supabase/client';
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
+  const searchParams = useSearchParams();
+  const code = searchParams.get('code');
+
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [loading, setLoading] = useState(false);
+  const [exchanging, setExchanging] = useState(true);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
 
-  // Restore session from reset token cookie (set in callback route)
+  // Exchange the recovery code client-side so Supabase browser SDK
+  // has an active session before we call updateUser
   useEffect(() => {
-    const token = document.cookie
-      .split('; ')
-      .find(r => r.startsWith('oradao_reset_token='))
-      ?.split('=')[1];
-
-    if (token) {
-      // The callback already exchanged the code, Supabase session is in memory
-      // Clear the temporary cookie
-      document.cookie = 'oradao_reset_token=; path=/; max-age=0';
+    if (!code) {
+      setError('Invalid reset link. Please request a new one.');
+      setExchanging(false);
+      return;
     }
-  }, []);
+
+    const supabase = getSupabaseBrowser();
+    supabase.auth.exchangeCodeForSession(code).then(({ data, error: err }) => {
+      if (err || !data.session) {
+        setError('Reset link has expired or already been used. Please request a new one.');
+      } else {
+        setAuthCookie(data.session.access_token);
+      }
+      setExchanging(false);
+    });
+  }, [code]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password !== confirm) {
-      setError('Passwords do not match.');
-      return;
-    }
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters.');
-      return;
-    }
+    if (password !== confirm) { setError('Passwords do not match.'); return; }
+    if (password.length < 8) { setError('Password must be at least 8 characters.'); return; }
 
     setLoading(true);
     setError('');
@@ -49,12 +55,9 @@ export default function ResetPasswordPage() {
 
     if (data.user) {
       const { data: sessionData } = await supabase.auth.getSession();
-      if (sessionData.session) {
-        setAuthCookie(sessionData.session.access_token);
-      }
+      if (sessionData.session) setAuthCookie(sessionData.session.access_token);
       setDone(true);
     }
-
     setLoading(false);
   };
 
@@ -62,9 +65,11 @@ export default function ResetPasswordPage() {
     return (
       <div className="w-full max-w-md text-center">
         <div className="oracle-card rounded-sm p-10">
-          <div className="text-jade text-4xl mb-6">✓</div>
+          <div className="text-jade text-5xl mb-6">✓</div>
           <h2 className="font-cinzel text-cream text-xl mb-4">Password Updated</h2>
-          <p className="text-[rgba(240,232,212,0.7)] mb-6">Your new password has been set.</p>
+          <p className="text-[rgba(240,232,212,0.72)] mb-6 leading-relaxed">
+            Your new password has been set. The Oracle welcomes you back.
+          </p>
           <button
             onClick={() => { window.location.href = '/dashboard'; }}
             className="bg-gold text-deep px-8 py-3 font-cinzel text-sm font-bold hover:bg-[#d4a830] transition-all"
@@ -84,58 +89,96 @@ export default function ResetPasswordPage() {
       </div>
 
       <div className="oracle-card rounded-sm p-8">
-        {error && (
-          <div className="bg-[rgba(194,90,42,0.1)] border border-[rgba(194,90,42,0.3)] rounded-sm p-4 mb-6 text-[#C25A2A] text-sm text-center">
-            {error}
+        {/* Exchanging code state */}
+        {exchanging && (
+          <div className="flex items-center justify-center gap-3 py-6">
+            <div className="w-5 h-5 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+            <span className="text-[rgba(240,232,212,0.7)] text-sm italic">Verifying your reset link...</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        {/* Error state — expired or invalid link */}
+        {!exchanging && error && !password && (
           <div>
-            <label className="block text-[rgba(240,232,212,0.6)] text-xs font-cinzel mb-2 tracking-wider">
-              NEW PASSWORD
-            </label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder="Minimum 8 characters"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
-            />
+            <div className="bg-[rgba(194,90,42,0.1)] border border-[rgba(194,90,42,0.3)] rounded-sm p-4 mb-6 text-[#C25A2A] text-sm text-center">
+              {error}
+            </div>
+            <Link
+              href="/forgot-password"
+              className="block text-center bg-gold text-deep py-3 font-cinzel text-sm font-bold hover:bg-[#d4a830] transition-all"
+            >
+              Request New Reset Link →
+            </Link>
           </div>
+        )}
 
-          <div>
-            <label className="block text-[rgba(240,232,212,0.6)] text-xs font-cinzel mb-2 tracking-wider">
-              CONFIRM PASSWORD
-            </label>
-            <input
-              type="password"
-              required
-              value={confirm}
-              onChange={e => setConfirm(e.target.value)}
-              placeholder="Repeat your new password"
-              className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.72)] focus:outline-none focus:border-gold transition-colors text-sm"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-gold text-deep py-4 font-cinzel font-bold hover:bg-[#d4a830] transition-all disabled:opacity-50"
-          >
-            {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <span className="w-4 h-4 border-2 border-deep border-t-transparent rounded-full animate-spin" />
-                Updating...
-              </span>
-            ) : (
-              'Set New Password →'
+        {/* Password form — only show after successful code exchange */}
+        {!exchanging && !error && (
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {error && (
+              <div className="bg-[rgba(194,90,42,0.1)] border border-[rgba(194,90,42,0.3)] rounded-sm p-4 text-[#C25A2A] text-sm text-center">
+                {error}
+              </div>
             )}
-          </button>
-        </form>
+
+            <div>
+              <label className="block text-[rgba(240,232,212,0.7)] text-xs font-cinzel mb-2 tracking-wider">
+                NEW PASSWORD
+              </label>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="Minimum 8 characters"
+                className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[rgba(240,232,212,0.7)] text-xs font-cinzel mb-2 tracking-wider">
+                CONFIRM PASSWORD
+              </label>
+              <input
+                type="password"
+                required
+                value={confirm}
+                onChange={e => setConfirm(e.target.value)}
+                placeholder="Repeat your new password"
+                className="w-full bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.2)] rounded-sm px-4 py-3 text-cream placeholder-[rgba(240,232,212,0.55)] focus:outline-none focus:border-gold transition-colors text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-gold text-deep py-4 font-cinzel font-bold hover:bg-[#d4a830] transition-all disabled:opacity-50"
+            >
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <span className="w-4 h-4 border-2 border-deep border-t-transparent rounded-full animate-spin" />
+                  Updating...
+                </span>
+              ) : (
+                'Set New Password →'
+              )}
+            </button>
+          </form>
+        )}
       </div>
     </div>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={
+      <div className="w-full max-w-md text-center">
+        <div className="font-noto-sc text-gold text-4xl animate-pulse">神諭之道</div>
+      </div>
+    }>
+      <ResetPasswordForm />
+    </Suspense>
   );
 }
