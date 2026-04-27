@@ -201,9 +201,13 @@ export default function PricingPage() {
           ))}
         </div>
 
-        <p className="text-center text-[rgba(240,232,212,0.55)] text-xs">
-          For entertainment and personal reflection purposes only. © OraDao
-        </p>
+        {/* Legal Disclaimer */}
+        <div className="border-t border-[rgba(196,152,40,0.15)] pt-8 max-w-[600px] mx-auto mt-8">
+          <p style={{ fontSize: '11px', color: '#3A3830', lineHeight: '1.7', textAlign: 'center' }}>
+            <strong style={{ color: '#3A3830' }}>OraDao Platform Terms &amp; Disclosure</strong>
+            {' '}The readings, reports, interpretations, oracle sessions, daily intelligence, and all content provided through the OraDao platform (&ldquo;Content&rdquo;) are generated through the synthesis of traditional Chinese metaphysical systems including Ba Zi (八字), Zi Wei Dou Shu (紫微斗數), Wu Xing (五行), and I Ching (易經), together with Western astrological traditions including natal chart analysis, planetary transit interpretation, and archetypal frameworks. All Content on this platform is intended for personal reflection, self-exploration, and educational engagement with ancient wisdom traditions. OraDao and its affiliated entities make no representations, warranties, or guarantees regarding the accuracy, completeness, or outcome of any reading, report, or interpretation provided. Individual results and experiences will vary. Nothing contained within the OraDao platform constitutes, or should be construed as, professional financial, legal, medical, psychological, or therapeutic advice. Users are strongly encouraged to consult appropriately qualified professionals for decisions relating to health, finances, relationships, or legal matters. OraDao does not claim predictive certainty over future events, outcomes, or circumstances. All interpretations are reflective in nature and are offered as a lens through which users may explore patterns, tendencies, and possibilities within their own life journey. By accessing and using the OraDao platform, you acknowledge and agree that all Content is received in the spirit of ancient wisdom tradition and personal reflection, and that OraDao bears no liability for decisions made or actions taken based on platform Content. Platform content is intended for users aged 18 and above. © 2025 OraDao. All rights reserved.
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -193,9 +193,6 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <p className="text-[rgba(240,232,212,0.55)] text-xs mt-8">
-            For entertainment and personal reflection purposes only
-          </p>
         </div>
 
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[rgba(196,152,40,0.4)] animate-bounce">
@@ -601,10 +598,6 @@ export default function HomePage() {
             <div className="md:col-span-2">
               <div className="font-noto-sc text-gold text-2xl mb-2">神諭之道</div>
               <div className="font-cinzel text-cream text-sm mb-4">OraDao — Oracle of the West, Way of the East</div>
-              <p className="text-[rgba(240,232,212,0.65)] text-xs leading-relaxed">
-                For entertainment and personal reflection purposes only. OraDao readings are not professional advice,
-                and should not replace medical, legal, financial, or psychological consultation.
-              </p>
             </div>
             <div>
               <div className="font-cinzel text-cream text-sm mb-4">Explore</div>
@@ -623,8 +616,16 @@ export default function HomePage() {
               </ul>
             </div>
           </div>
-          <div className="border-t border-[rgba(196,152,40,0.1)] pt-6 text-center text-[rgba(240,232,212,0.55)] text-xs">
-            © {new Date().getFullYear()} OraDao. For entertainment and personal reflection purposes only.
+          <div className="border-t border-[rgba(196,152,40,0.1)] pt-6 text-center text-[rgba(240,232,212,0.55)] text-xs mb-10">
+            © {new Date().getFullYear()} OraDao. All rights reserved.
+          </div>
+
+          {/* Legal Disclaimer */}
+          <div className="border-t border-[rgba(196,152,40,0.15)] pt-8 max-w-[600px] mx-auto">
+            <p style={{ fontSize: '11px', color: '#3A3830', lineHeight: '1.7', textAlign: 'center' }}>
+              <strong style={{ color: '#3A3830' }}>OraDao Platform Terms &amp; Disclosure</strong>
+              {' '}The readings, reports, interpretations, oracle sessions, daily intelligence, and all content provided through the OraDao platform (&ldquo;Content&rdquo;) are generated through the synthesis of traditional Chinese metaphysical systems including Ba Zi (八字), Zi Wei Dou Shu (紫微斗數), Wu Xing (五行), and I Ching (易經), together with Western astrological traditions including natal chart analysis, planetary transit interpretation, and archetypal frameworks. All Content on this platform is intended for personal reflection, self-exploration, and educational engagement with ancient wisdom traditions. OraDao and its affiliated entities make no representations, warranties, or guarantees regarding the accuracy, completeness, or outcome of any reading, report, or interpretation provided. Individual results and experiences will vary. Nothing contained within the OraDao platform constitutes, or should be construed as, professional financial, legal, medical, psychological, or therapeutic advice. Users are strongly encouraged to consult appropriately qualified professionals for decisions relating to health, finances, relationships, or legal matters. OraDao does not claim predictive certainty over future events, outcomes, or circumstances. All interpretations are reflective in nature and are offered as a lens through which users may explore patterns, tendencies, and possibilities within their own life journey. By accessing and using the OraDao platform, you acknowledge and agree that all Content is received in the spirit of ancient wisdom tradition and personal reflection, and that OraDao bears no liability for decisions made or actions taken based on platform Content. Platform content is intended for users aged 18 and above. © 2025 OraDao. All rights reserved.
+            </p>
           </div>
         </div>
       </footer>
