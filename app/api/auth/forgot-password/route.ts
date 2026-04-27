@@ -28,7 +28,8 @@ export async function POST(request: NextRequest) {
       type: 'recovery',
       email: email.trim().toLowerCase(),
       options: {
-        redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback?type=recovery`,
+        // Point directly to reset-password — no callback needed, page handles code exchange
+        redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}/reset-password`,
       },
     });
 

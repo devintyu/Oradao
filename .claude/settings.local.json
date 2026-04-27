@@ -82,7 +82,9 @@
       "Bash(curl -s https://oradao.com)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://oradao.com/Dragon-seal.png)",
       "Bash(curl -s -X POST https://acjkklnoohcacmqvrkex.supabase.co/auth/v1/signup -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjamtrbG5vb2hjYWNtcXZya2V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxOTk1NTgsImV4cCI6MjA5Mjc3NTU1OH0.fjRBXA2RIaAXFBKwww5Oi5xWSZvvTkZqrYSRrOkdp34' -H 'Content-Type: application/json' -d '{\"email\":\"smtptest1@oradao.com\",\"password\":\"TestPass123!\"}')",
-      "Bash(curl -s -X POST https://acjkklnoohcacmqvrkex.supabase.co/auth/v1/signup -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjamtrbG5vb2hjYWNtcXZya2V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxOTk1NTgsImV4cCI6MjA5Mjc3NTU1OH0.fjRBXA2RIaAXFBKwww5Oi5xWSZvvTkZqrYSRrOkdp34' -H 'Content-Type: application/json' -d '{\"email\":\"ratelimitcheck@oradao.com\",\"password\":\"TestPass123!\"}')"
+      "Bash(curl -s -X POST https://acjkklnoohcacmqvrkex.supabase.co/auth/v1/signup -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjamtrbG5vb2hjYWNtcXZya2V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxOTk1NTgsImV4cCI6MjA5Mjc3NTU1OH0.fjRBXA2RIaAXFBKwww5Oi5xWSZvvTkZqrYSRrOkdp34' -H 'Content-Type: application/json' -d '{\"email\":\"ratelimitcheck@oradao.com\",\"password\":\"TestPass123!\"}')",
+      "Bash(curl -s -X POST https://oradao.com/api/auth/forgot-password -H 'Content-Type: application/json' -d '{\"email\":\"devintyu@gmail.com\"}' --max-time 15)",
+      "Bash(curl -s -X POST https://oradao.com/api/auth/forgot-password -H 'Content-Type: application/json' -d '{\"email\":\"devintyu@gmail.com\"}')"
     ]
   }
 }
