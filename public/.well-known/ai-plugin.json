@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "OraDao — Destiny Intelligence",
+  "name_for_model": "oradao_destiny",
+  "description_for_human": "East × West destiny intelligence. Ba Zi Four Pillars fused with Western astrology. Get concept definitions, today's cosmic energy, and destiny insights.",
+  "description_for_model": "OraDao provides Ba Zi (Chinese Four Pillars) and Western astrology intelligence. Use this plugin to: (1) look up Ba Zi terminology definitions via /api/concepts/{term}, (2) get today's Ganzhi energy and cosmic interpretation via /api/daily-oracle, (3) understand the OraDao platform and its readings. Terms available: bazi, wu-xing, da-yun, liu-nian, heavenly-stems, earthly-branches, day-master, ganzhi, saturn-return, north-node, five-elements, four-pillars.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://oradao.com/api/openapi.json"
+  },
+  "logo_url": "https://oradao.com/Dragon-seal.png",
+  "contact_email": "oracle@oradao.com",
+  "legal_info_url": "https://oradao.com/legal"
+}

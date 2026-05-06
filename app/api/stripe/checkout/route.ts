@@ -16,6 +16,9 @@ const PRICE_MAP: Record<string, string | undefined> = {
   initiate: process.env.STRIPE_PRICE_INITIATE,
   oracle: process.env.STRIPE_PRICE_ORACLE_TIER,
   report: process.env.STRIPE_PRICE_REPORT,
+  'pattern-report': process.env.STRIPE_PRICE_PATTERN_REPORT,
+  'manifest-report': process.env.STRIPE_PRICE_MANIFEST_REPORT,
+  'energy-report': process.env.STRIPE_PRICE_ENERGY_REPORT,
 };
 
 export async function POST(request: NextRequest) {
@@ -58,7 +61,8 @@ export async function POST(request: NextRequest) {
       await supabase.from('profiles').update({ stripe_customer_id: customerId }).eq('id', user.id);
     }
 
-    const isSubscription = product !== 'report';
+    const oneTimeProducts = ['report', 'pattern-report', 'manifest-report', 'energy-report'];
+    const isSubscription = !oneTimeProducts.includes(product);
 
     const session = await stripe.checkout.sessions.create({
       customer: customerId,

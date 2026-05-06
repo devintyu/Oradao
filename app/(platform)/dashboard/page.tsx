@@ -141,6 +141,127 @@ export default function DashboardPage() {
               </div>
             </div>
 
+            {/* Life Phase Map */}
+            <div className="oracle-card rounded-sm p-8">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <div className="font-noto-sc text-jade text-lg mb-1">大運時間軸</div>
+                  <div className="font-cinzel text-cream text-lg">Life Phase Map</div>
+                </div>
+                <div className="text-[rgba(240,232,212,0.5)] text-xs font-cinzel">10-Year Cycles</div>
+              </div>
+              <div className="relative">
+                <div className="flex items-center gap-1 mb-4 overflow-x-auto pb-2">
+                  {[
+                    { age: '0-9', element: 'Wood', label: '甲寅', active: false },
+                    { age: '10-19', element: 'Fire', label: '丙辰', active: false },
+                    { age: '20-29', element: 'Earth', label: '戊午', active: false },
+                    { age: '30-39', element: 'Metal', label: '庚申', active: true },
+                    { age: '40-49', element: 'Water', label: '壬戌', active: false },
+                    { age: '50-59', element: 'Wood', label: '甲子', active: false },
+                  ].map((phase) => (
+                    <div
+                      key={phase.age}
+                      className={`flex-1 min-w-[70px] p-3 rounded-sm text-center transition-all ${
+                        phase.active
+                          ? 'border-2 border-gold bg-[rgba(196,152,40,0.1)] shadow-[0_0_15px_rgba(196,152,40,0.15)]'
+                          : 'border border-[rgba(196,152,40,0.1)] bg-[rgba(196,152,40,0.02)]'
+                      }`}
+                    >
+                      <div className={`font-noto-sc text-sm mb-1 ${phase.active ? 'text-gold' : 'text-[rgba(240,232,212,0.5)]'}`}>
+                        {phase.label}
+                      </div>
+                      <div className={`text-xs ${phase.active ? 'text-cream' : 'text-[rgba(240,232,212,0.4)]'}`}>
+                        {phase.age}
+                      </div>
+                      <div className={`text-xs mt-1 ${phase.active ? 'text-jade' : 'text-[rgba(240,232,212,0.3)]'}`}>
+                        {phase.element}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[rgba(240,232,212,0.5)] text-xs italic">
+                  Sign in with your birth data to reveal your actual Da Yun timeline and current phase.
+                </p>
+              </div>
+            </div>
+
+            {/* Timing Indicator */}
+            <div className="oracle-card rounded-sm p-8">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <div className="font-noto-sc text-gold text-lg mb-1">時機指標</div>
+                  <div className="font-cinzel text-cream text-lg">Current Timing</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-jade animate-pulse" />
+                  <span className="text-jade text-xs font-cinzel">ACTIVE</span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-[rgba(61,139,111,0.06)] border border-[rgba(61,139,111,0.15)] rounded-sm text-center">
+                  <div className="text-jade text-xs uppercase tracking-wider mb-2">Today</div>
+                  <div className="font-noto-sc text-cream text-lg mb-1">木</div>
+                  <div className="text-[rgba(240,232,212,0.6)] text-xs">Wood Energy</div>
+                  <div className="text-jade text-xs mt-2">Growth & Initiation</div>
+                </div>
+                <div className="p-4 bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.12)] rounded-sm text-center">
+                  <div className="text-gold text-xs uppercase tracking-wider mb-2">This Month</div>
+                  <div className="font-noto-sc text-cream text-lg mb-1">火</div>
+                  <div className="text-[rgba(240,232,212,0.6)] text-xs">Fire Energy</div>
+                  <div className="text-gold text-xs mt-2">Visibility & Action</div>
+                </div>
+                <div className="p-4 bg-[rgba(196,152,40,0.03)] border border-[rgba(196,152,40,0.08)] rounded-sm text-center">
+                  <div className="text-[rgba(240,232,212,0.5)] text-xs uppercase tracking-wider mb-2">This Year</div>
+                  <div className="font-noto-sc text-cream text-lg mb-1">土</div>
+                  <div className="text-[rgba(240,232,212,0.6)] text-xs">Earth Energy</div>
+                  <div className="text-[rgba(240,232,212,0.5)] text-xs mt-2">Foundation & Stability</div>
+                </div>
+              </div>
+              <div className="bg-[rgba(196,152,40,0.04)] border border-[rgba(196,152,40,0.1)] rounded-sm p-4">
+                <div className="text-gold text-xs font-cinzel mb-2">Today&apos;s Guidance</div>
+                <p className="text-[rgba(240,232,212,0.7)] text-sm leading-relaxed">
+                  Wood energy supports new beginnings and forward movement. If your Day Master is Fire — this energy feeds you directly. Ideal for launching, pitching, or starting fresh conversations.
+                </p>
+              </div>
+            </div>
+
+            {/* Pattern Intelligence */}
+            <div className="oracle-card rounded-sm p-8">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <div className="font-noto-sc text-jade text-lg mb-1">模式智慧</div>
+                  <div className="font-cinzel text-cream text-lg">Pattern Intelligence</div>
+                </div>
+                <Link href="/pattern-destiny" className="text-gold text-xs hover:underline font-cinzel">
+                  Learn More →
+                </Link>
+              </div>
+              <div className="space-y-4">
+                {[
+                  { pattern: 'Shadow Pattern', element: 'Water', desc: 'Dissolution tendency — escapism or avoidance during stress', status: 'Active this month', statusColor: 'text-gold' },
+                  { pattern: 'Manifestation Window', element: 'Wood', desc: 'Growth intentions supported — ideal for career expansion', status: 'Open now', statusColor: 'text-jade' },
+                  { pattern: 'Energy Center', element: 'Fire', desc: 'Solar Plexus activation — confidence and visibility boosted', status: 'Strengthening', statusColor: 'text-jade' },
+                ].map((item) => (
+                  <div key={item.pattern} className="flex items-start gap-4 p-4 bg-[rgba(196,152,40,0.03)] border border-[rgba(196,152,40,0.08)] rounded-sm">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[rgba(196,152,40,0.08)] border border-[rgba(196,152,40,0.15)] flex items-center justify-center">
+                      <span className="font-noto-sc text-gold text-xs">{item.element === 'Water' ? '水' : item.element === 'Wood' ? '木' : '火'}</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-cream text-sm font-semibold">{item.pattern}</span>
+                        <span className={`text-xs ${item.statusColor}`}>{item.status}</span>
+                      </div>
+                      <p className="text-[rgba(240,232,212,0.6)] text-xs">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[rgba(240,232,212,0.4)] text-xs mt-4 italic">
+                Complete your profile to unlock personalized pattern analysis based on your chart.
+              </p>
+            </div>
+
             {/* Upcoming Celestial Events */}
             <div className="oracle-card rounded-sm p-8">
               <div className="font-noto-sc text-gold text-lg mb-4">天象預報</div>

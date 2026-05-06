@@ -152,6 +152,121 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION handle_new_user();
 
+-- AI_USAGE: Track every Claude API call for cost monitoring
+CREATE TABLE ai_usage (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
+  task_type TEXT NOT NULL,
+  model_used TEXT NOT NULL,
+  input_tokens INTEGER DEFAULT 0,
+  output_tokens INTEGER DEFAULT 0,
+  cached_tokens INTEGER DEFAULT 0,
+  estimated_cost DECIMAL(10,6) DEFAULT 0,
+  feature TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX idx_ai_usage_user ON ai_usage(user_id);
+CREATE INDEX idx_ai_usage_task ON ai_usage(task_type);
+CREATE INDEX idx_ai_usage_created ON ai_usage(created_at DESC);
+ALTER TABLE ai_usage ENABLE ROW LEVEL SECURITY;
+
+-- ACADEMY_PATHS: Learning path definitions
+CREATE TABLE academy_paths (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  subtitle TEXT,
+  description TEXT,
+  icon TEXT,
+  tradition TEXT,
+  access_tier TEXT DEFAULT 'free',
+  lesson_count INTEGER DEFAULT 0,
+  estimated_minutes INTEGER,
+  order_index INTEGER,
+  published BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX idx_academy_paths_slug ON academy_paths(slug);
+
+-- ACADEMY_LESSONS: Individual lesson content
+CREATE TABLE academy_lessons (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  path_id UUID REFERENCES academy_paths(id),
+  slug TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  summary TEXT,
+  key_takeaways TEXT[],
+  access_tier TEXT DEFAULT 'free',
+  order_index INTEGER,
+  estimated_minutes INTEGER,
+  has_quiz BOOLEAN DEFAULT FALSE,
+  quiz_data JSONB,
+  published BOOLEAN DEFAULT TRUE,
+  view_count INTEGER DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX idx_academy_lessons_path ON academy_lessons(path_id);
+CREATE INDEX idx_academy_lessons_slug ON academy_lessons(slug);
+ALTER TABLE academy_lessons ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lessons are publicly readable" ON academy_lessons FOR SELECT USING (published = true);
+
+-- ACADEMY_PROGRESS: User lesson completion tracking
+CREATE TABLE academy_progress (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES profiles(id),
+  lesson_id UUID REFERENCES academy_lessons(id),
+  completed BOOLEAN DEFAULT FALSE,
+  quiz_score INTEGER,
+  completed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(user_id, lesson_id)
+);
+CREATE INDEX idx_academy_progress_user ON academy_progress(user_id);
+ALTER TABLE academy_progress ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Users can view own progress" ON academy_progress FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Users can insert own progress" ON academy_progress FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Users can update own progress" ON academy_progress FOR UPDATE USING (auth.uid() = user_id);
+
+-- QUIZ_RESULTS: Standalone quiz results with email capture
+CREATE TABLE quiz_results (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  user_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
+  quiz_type TEXT,
+  answers JSONB,
+  result TEXT,
+  email TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX idx_quiz_results_email ON quiz_results(email);
+ALTER TABLE quiz_results ENABLE ROW LEVEL SECURITY;
+
+-- BLOG_POSTS: AI-generated SEO content
+CREATE TABLE blog_posts (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  slug TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  meta_description TEXT,
+  content TEXT NOT NULL,
+  excerpt TEXT,
+  category TEXT NOT NULL,
+  tags TEXT[] DEFAULT '{}',
+  primary_keyword TEXT,
+  reading_time_minutes INTEGER DEFAULT 5,
+  published BOOLEAN DEFAULT false,
+  published_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_blog_posts_slug ON blog_posts(slug);
+CREATE INDEX idx_blog_posts_category ON blog_posts(category);
+CREATE INDEX idx_blog_posts_published ON blog_posts(published, published_at DESC);
+
+-- Blog posts are public — no RLS needed for reads
+ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Blog posts are publicly readable" ON blog_posts FOR SELECT USING (published = true);
+
 -- FUNCTION: Reset monthly oracle message count
 CREATE OR REPLACE FUNCTION reset_monthly_oracle_messages()
 RETURNS VOID AS $$

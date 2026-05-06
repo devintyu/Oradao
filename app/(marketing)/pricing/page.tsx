@@ -2,6 +2,103 @@
 
 import Link from 'next/link';
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://oradao.com' },
+    { '@type': 'ListItem', position: 2, name: 'Pricing', item: 'https://oradao.com/pricing' },
+  ],
+};
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'OraDao Destiny Intelligence Plans',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      item: {
+        '@type': 'Product',
+        name: 'Free Oracle Reading',
+        description: '350-word oracle reading covering dominant element, blockage pattern, hidden opportunity, and critical timing window.',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://oradao.com/reading/free' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      item: {
+        '@type': 'Product',
+        name: 'Complete Destiny Report',
+        description: '12-section destiny intelligence report: Soul Architecture, Wealth Gate, Relationship Code, Career Blueprint, Da Yun Timeline, and more.',
+        offers: { '@type': 'Offer', price: '19.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      item: {
+        '@type': 'Product',
+        name: 'Seeker Membership',
+        description: 'Daily Fortune readings, 20 Oracle Chat messages/month, Year Intelligence, compatibility checker.',
+        offers: { '@type': 'Offer', price: '19', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '19', priceCurrency: 'USD', unitCode: 'MON' }, availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 4,
+      item: {
+        '@type': 'Product',
+        name: 'Initiate Membership',
+        description: 'Everything in Seeker plus 60 Oracle Chat messages, Full Report included, Annual Intelligence, Da Yun deep-dive.',
+        offers: { '@type': 'Offer', price: '39', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '39', priceCurrency: 'USD', unitCode: 'MON' }, availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 5,
+      item: {
+        '@type': 'Product',
+        name: 'Oracle Membership',
+        description: 'Unlimited Oracle Chat, monthly live group reading, advanced compatibility analysis, API access.',
+        offers: { '@type': 'Offer', price: '79', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: '79', priceCurrency: 'USD', unitCode: 'MON' }, availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 6,
+      item: {
+        '@type': 'Product',
+        name: 'Pattern Destiny Report',
+        description: 'Complete shadow pattern analysis with elemental root cause, timing windows for transformation, and personalized integration protocol.',
+        offers: { '@type': 'Offer', price: '24.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 7,
+      item: {
+        '@type': 'Product',
+        name: 'Manifestation Timing Report',
+        description: 'Your personal manifestation calendar: Da Yun decade theme, annual power windows, and monthly precision timing for intentions.',
+        offers: { '@type': 'Offer', price: '14.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 8,
+      item: {
+        '@type': 'Product',
+        name: 'Energy Blueprint Report',
+        description: 'Complete chakra-element mapping: blocked energy centers identified via Ba Zi, personalized balancing protocol, and timing for energy work.',
+        offers: { '@type': 'Offer', price: '19.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://oradao.com/pricing' },
+      },
+    },
+  ],
+};
+
 const TIERS = [
   {
     tier: 'Seeker',
@@ -75,7 +172,10 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-deep text-cream">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      <div className="min-h-screen bg-deep text-cream">
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[rgba(196,152,40,0.1)] bg-[rgba(7,7,12,0.95)] backdrop-blur-sm px-6 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
           <span className="font-noto-sc text-gold text-xl">神諭之道</span>
@@ -155,22 +255,69 @@ export default function PricingPage() {
           ))}
         </div>
 
-        {/* One-Time Report */}
-        <div className="oracle-card rounded-sm p-8 max-w-2xl mx-auto text-center mb-12">
-          <div className="font-noto-sc text-gold text-2xl mb-2">完整報告</div>
-          <div className="font-cinzel text-cream text-2xl mb-3">One-Time Full Report</div>
-          <div className="text-gold text-4xl mb-4">$19.99</div>
-          <p className="text-[rgba(240,232,212,0.7)] mb-6 max-w-lg mx-auto leading-relaxed text-sm">
-            Your complete 12-section Destiny Intelligence Report. Soul Architecture, Wealth Gate, Relationship Code,
-            Career Blueprint, Da Yun Timeline, 2025–2027 Intelligence, Critical 90-Day Window, Power Activation Protocol.
-            One payment, yours forever.
-          </p>
-          <button
-            onClick={() => handleCheckout('report')}
-            className="bg-gold text-deep px-10 py-4 font-cinzel text-base font-bold hover:bg-[#d4a830] transition-all"
-          >
-            Purchase Full Report — $19.99
-          </button>
+        {/* One-Time Reports */}
+        <div className="mb-12">
+          <div className="text-center mb-8">
+            <div className="font-noto-sc text-gold text-2xl mb-2">一次性報告</div>
+            <h2 className="font-cinzel text-cream text-2xl">One-Time Reports</h2>
+            <p className="text-[rgba(240,232,212,0.5)] text-sm mt-2">Deep intelligence on specific topics. One payment, yours forever.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                title: 'Full Destiny Report',
+                chinese: '完整報告',
+                price: '$19.99',
+                product: 'report',
+                desc: '12-section complete destiny intelligence: Soul Architecture, Wealth Gate, Relationship Code, Career Blueprint, Da Yun Timeline, 90-Day Window.',
+                badge: 'BEST VALUE',
+              },
+              {
+                title: 'Pattern Destiny Report',
+                chinese: '模式命運',
+                price: '$24.99',
+                product: 'pattern-report',
+                desc: 'Complete shadow pattern analysis with elemental root cause identification, timing windows for transformation, and personalized integration protocol.',
+                badge: 'NEW',
+              },
+              {
+                title: 'Manifestation Timing',
+                chinese: '顯化時機',
+                price: '$14.99',
+                product: 'manifest-report',
+                desc: 'Your personal manifestation calendar: Da Yun decade theme, annual power windows, monthly precision timing, and element stacking strategies.',
+                badge: 'NEW',
+              },
+              {
+                title: 'Energy Blueprint',
+                chinese: '能量藍圖',
+                price: '$19.99',
+                product: 'energy-report',
+                desc: 'Chakra-element mapping from your chart: blocked centers identified, personalized balancing protocol, daily practices, and timing for energy work.',
+                badge: 'NEW',
+              },
+            ].map((report) => (
+              <div key={report.product} className="oracle-card rounded-sm p-6 flex flex-col relative">
+                {report.badge && (
+                  <div className={`absolute -top-2 right-4 text-xs font-bold px-3 py-0.5 font-cinzel ${
+                    report.badge === 'BEST VALUE' ? 'bg-gold text-deep' : 'bg-jade text-cream'
+                  }`}>
+                    {report.badge}
+                  </div>
+                )}
+                <div className="font-noto-sc text-gold text-lg mb-1 text-center">{report.chinese}</div>
+                <div className="font-cinzel text-cream text-sm text-center mb-2">{report.title}</div>
+                <div className="text-gold text-2xl text-center mb-4">{report.price}</div>
+                <p className="text-[rgba(240,232,212,0.6)] text-xs leading-relaxed mb-6 flex-1">{report.desc}</p>
+                <button
+                  onClick={() => handleCheckout(report.product)}
+                  className="w-full py-3 border border-[rgba(196,152,40,0.4)] text-gold font-cinzel text-sm hover:border-gold hover:bg-[rgba(196,152,40,0.05)] transition-all"
+                >
+                  Purchase — {report.price}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* FAQ */}
@@ -210,5 +357,6 @@ export default function PricingPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

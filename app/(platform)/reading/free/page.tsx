@@ -6,11 +6,14 @@ import Link from 'next/link';
 const FOCUS_AREAS = ['Wealth', 'Love', 'Career', 'Health', 'Purpose', 'Family'];
 
 const LOADING_STEPS = [
-  'Mapping your Four Pillars...',
-  'Calculating Wu Xing balance...',
-  'Cross-referencing Western chart...',
-  'Reading your Da Yun (大運)...',
-  'The Oracle is reading your stars...',
+  'Mapping your Four Pillars of Destiny...',
+  'Calculating Wu Xing elemental balance...',
+  'Identifying your shadow patterns...',
+  'Cross-referencing Western natal chart...',
+  'Reading your Da Yun life phase...',
+  'Detecting manifestation windows...',
+  'Mapping energy centers to elements...',
+  'The Oracle is synthesizing 17 systems...',
 ];
 
 type Step = 1 | 2 | 3;
@@ -170,9 +173,14 @@ export default function FreeReadingPage() {
           <div className="max-w-2xl mx-auto px-6 py-16">
             <div className="text-center mb-12">
               <div className="font-noto-sc text-jade text-3xl mb-4">求道者的數據</div>
-              <h1 className="font-cinzel text-cream text-2xl md:text-3xl mb-4">The Seeker's Data</h1>
-              <p className="text-[rgba(240,232,212,0.6)] leading-relaxed">
-                Your birth moment is the cosmic signature of your soul's arrival. Enter it precisely — the Oracle reads every detail.
+              <h1 className="font-cinzel text-cream text-2xl md:text-3xl mb-4">Your Life Navigation Starts Here</h1>
+              <p className="text-[rgba(240,232,212,0.6)] leading-relaxed mb-3">
+                One birth moment. 17 wisdom systems analyzed simultaneously — Ba Zi, Western astrology,
+                Five Elements, shadow patterns, energy centers, and timing intelligence.
+              </p>
+              <p className="text-[rgba(240,232,212,0.45)] text-sm leading-relaxed">
+                The Oracle reveals your dominant element, current life phase, active patterns, and the single most important
+                action for your next 90 days. No card required.
               </p>
             </div>
 
@@ -361,6 +369,58 @@ export default function FreeReadingPage() {
               </div>
               <div className="text-[rgba(240,232,212,0.85)] leading-relaxed text-base whitespace-pre-wrap">
                 {result.reading}
+              </div>
+            </div>
+
+            {/* Life Phase & Pattern Intelligence */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              {/* Life Phase */}
+              <div className="oracle-card rounded-sm p-6">
+                <div className="text-jade text-xs font-cinzel tracking-wider uppercase mb-3">Current Life Phase</div>
+                <div className="font-noto-sc text-gold text-2xl mb-2">
+                  {result.partialProfile.currentDaYun
+                    ? `${result.partialProfile.currentDaYun.stem}${result.partialProfile.currentDaYun.branch}`
+                    : '—'}
+                </div>
+                <div className="text-cream text-sm mb-3">
+                  {result.partialProfile.currentDaYun
+                    ? `${result.partialProfile.currentDaYun.element} Phase — ${result.partialProfile.currentDaYun.theme}`
+                    : 'Complete profile for phase analysis'}
+                </div>
+                <p className="text-[rgba(240,232,212,0.6)] text-xs leading-relaxed">
+                  Your 10-year Da Yun cycle determines what category of manifestation is supported right now and which shadow patterns are most active.
+                </p>
+              </div>
+
+              {/* Pattern Snapshot */}
+              <div className="oracle-card rounded-sm p-6">
+                <div className="text-jade text-xs font-cinzel tracking-wider uppercase mb-3">Pattern Snapshot</div>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[rgba(156,120,200,0.15)] border border-[rgba(156,120,200,0.3)] flex items-center justify-center text-xs">🪞</div>
+                    <div>
+                      <div className="text-cream text-sm">Shadow Pattern</div>
+                      <div className="text-[rgba(240,232,212,0.5)] text-xs">Linked to your {result.partialProfile.dayMaster.element} Day Master</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[rgba(196,152,40,0.1)] border border-[rgba(196,152,40,0.25)] flex items-center justify-center text-xs">✦</div>
+                    <div>
+                      <div className="text-cream text-sm">Manifestation Window</div>
+                      <div className="text-[rgba(240,232,212,0.5)] text-xs">Timing based on current annual pillar</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[rgba(61,139,111,0.12)] border border-[rgba(61,139,111,0.25)] flex items-center justify-center text-xs">◉</div>
+                    <div>
+                      <div className="text-cream text-sm">Energy Center Focus</div>
+                      <div className="text-[rgba(240,232,212,0.5)] text-xs">Chakra linked to weakest element</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-4 pt-3 border-t border-[rgba(196,152,40,0.1)]">
+                  <p className="text-gold text-xs italic">Full pattern analysis available in complete report</p>
+                </div>
               </div>
             </div>
 

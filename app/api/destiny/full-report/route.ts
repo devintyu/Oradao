@@ -52,11 +52,29 @@ export async function POST(request: NextRequest) {
       profile.focus_area ?? 'General',
     );
 
+    // Cache both system prompt and destiny profile (both stable for this user)
     const stream = await anthropic.messages.stream({
       model: 'claude-sonnet-4-6',
       max_tokens: 8192,
-      system: 'You are the OraDao Oracle delivering a complete premium destiny report. Speak with full Oracle authority.',
-      messages: [{ role: 'user', content: prompt }],
+      system: [
+        {
+          type: 'text',
+          text: 'You are the OraDao Oracle delivering a complete premium destiny report. Speak with full Oracle authority.',
+          cache_control: { type: 'ephemeral' },
+        },
+      ],
+      messages: [
+        {
+          role: 'user',
+          content: [
+            {
+              type: 'text',
+              text: prompt,
+              cache_control: { type: 'ephemeral' },
+            },
+          ],
+        },
+      ],
     });
 
     const encoder = new TextEncoder();

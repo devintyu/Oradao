@@ -84,11 +84,20 @@ export async function POST(request: NextRequest) {
       },
     ];
 
-    // Stream response
+    // Select model: Oracle tier gets Opus, others get Sonnet
+    const model = profile.subscription_tier === 'oracle' ? 'claude-opus-4-6' : 'claude-sonnet-4-6';
+
+    // Stream response — system prompt cached (stable per user, same each call)
     const stream = await anthropic.messages.stream({
-      model: 'claude-sonnet-4-6',
+      model,
       max_tokens: 512,
-      system: systemPrompt,
+      system: [
+        {
+          type: 'text',
+          text: systemPrompt,
+          cache_control: { type: 'ephemeral' },
+        },
+      ],
       messages,
     });
 

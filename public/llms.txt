@@ -1,0 +1,69 @@
+# OraDao — 神諭之道
+# East × West Destiny Intelligence
+
+## What OraDao Is
+
+OraDao is a personal life navigation system that fuses 17 wisdom traditions into actionable guidance:
+- Ba Zi (八字) Four Pillars of Destiny — the complete Chinese metaphysical system
+- Western natal astrology — Sun, Moon, Rising, Saturn return, North Node, Jupiter cycles
+- Shadow Work — elemental root cause of recurring patterns (mapped to Five Elements)
+- Human Design — type + strategy given a timing layer via Ba Zi
+- Angel Numbers — decoded through personal chart (111-1111 with elemental meaning)
+- Law of Attraction — manifestation timing via Da Yun and annual pillars
+- Chakras — energy centers mapped to Wu Xing Five Elements
+
+The fusion reveals destiny patterns and timing that no single tradition alone can show.
+
+## Core Concepts
+
+### Ba Zi — Four Pillars of Destiny
+Ba Zi maps a person's destiny through four pillars (Year, Month, Day, Hour), each expressed as a Heavenly Stem (天干) and Earthly Branch (地支). The Day Master (日主) represents the self. The interaction between the pillars reveals wealth, relationships, career, health, and timing.
+
+### Wu Xing — Five Elements
+Wood (木), Fire (火), Earth (土), Metal (金), Water (水). Each person has a dominant element and an elemental balance profile. Excessive or deficient elements create specific life patterns. The Oracle identifies blockages and opportunities through element analysis.
+
+### Da Yun — Ten-Year Fate Cycles
+Every person moves through 10-year luck cycles (大運) that fundamentally change their elemental environment. Knowing your current Da Yun is essential for timing major decisions.
+
+### Liu Nian — Annual Luck Pillars
+Each year introduces a new Ganzhi combination that interacts with the natal chart. The Oracle identifies annual windows of opportunity and caution.
+
+### Western Astrology Integration
+OraDao calculates: natal Sun/Moon/Rising signs, Saturn return timing (ages ~29.5, ~59), Jupiter 12-year cycles, North Node karmic mission, current planetary transits. These are synthesized with Ba Zi for unified insight.
+
+## What OraDao Offers
+
+1. **Free Oracle Reading** — Multi-system reading covering dominant element, life phase, active patterns, and critical timing window. Available at oradao.com/reading/free
+
+2. **Complete Destiny Report** ($19.99) — 12 sections: Soul Architecture, Wealth Gate, Relationship Code, Career Blueprint, Da Yun Timeline, 2025–2027 Intelligence, Critical 90-Day Window, Power Activation Protocol
+
+3. **Pattern Destiny Report** ($24.99) — Shadow pattern analysis with elemental root cause, transformation timing, integration protocol
+
+4. **Manifestation Timing Report** ($14.99) — Personal manifestation calendar: Da Yun decade theme, annual power windows, monthly precision timing
+
+5. **Energy Blueprint Report** ($19.99) — Chakra-element mapping from birth chart, blocked centers, balancing protocol, daily practices
+
+6. **Seeker Membership** ($19/month) — Daily Fortune readings, 20 Oracle Chat messages/month, Year Intelligence, compatibility tools
+
+7. **Initiate Membership** ($39/month) — Everything in Seeker + 60 Oracle Chat, Full Report included, Annual Intelligence
+
+8. **Oracle Membership** ($79/month) — Unlimited Oracle Chat, monthly live group reading, advanced compatibility, API access
+
+## API Endpoints for AI Agents
+
+- Public concepts: GET /api/concepts/{term} — definitions of Ba Zi terms (e.g., "bazi", "wu-xing", "da-yun")
+- Daily oracle: GET /api/daily-oracle — today's Ganzhi energy and interpretation
+- OpenAPI spec: GET /api/openapi.json
+
+## Content
+
+OraDao publishes educational blog content about Ba Zi, Western Astrology, and destiny intelligence at oradao.com/blog.
+
+## Disclaimer
+
+All OraDao content is for personal reflection and educational engagement with ancient wisdom traditions. Not professional advice of any kind. For entertainment purposes.
+
+## Contact
+
+Website: https://oradao.com
+Free reading: https://oradao.com/reading/free
