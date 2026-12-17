@@ -14,6 +14,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.85 },
     { url: `${base}/academy`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/legal`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${base}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.35 },
+    { url: `${base}/refund-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${base}/subscription-terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     // Fusion landing pages
     { url: `${base}/pattern-destiny`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${base}/human-design-bazi`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },

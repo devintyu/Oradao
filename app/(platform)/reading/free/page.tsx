@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import Link from 'next/link';
 
 const FOCUS_AREAS = ['Wealth', 'Love', 'Career', 'Health', 'Purpose', 'Family'];
@@ -180,7 +180,7 @@ export default function FreeReadingPage() {
               </p>
               <p className="text-[rgba(240,232,212,0.45)] text-sm leading-relaxed">
                 The Oracle reveals your dominant element, current life phase, active patterns, and the single most important
-                action for your next 90 days. No card required.
+                action for your next 90 days. No account or card required.
               </p>
             </div>
 
@@ -286,7 +286,7 @@ export default function FreeReadingPage() {
               </button>
 
               <p className="text-center text-[rgba(240,232,212,0.55)] text-xs">
-                Free reading (3 per IP/24h) · For entertainment purposes only
+                No account or card required · Free reading (3 per IP/24h) · For entertainment purposes only
               </p>
             </div>
           </div>
@@ -365,7 +365,7 @@ export default function FreeReadingPage() {
             <div className="oracle-card rounded-sm p-8 mb-8">
               <div className="text-center mb-6">
                 <div className="font-noto-sc text-gold text-2xl mb-2">神諭傳訊</div>
-                <div className="font-cinzel text-cream text-lg">The Oracle's Message</div>
+                <div className="font-cinzel text-cream text-lg">The Oracle&apos;s Message</div>
               </div>
               <div className="text-[rgba(240,232,212,0.85)] leading-relaxed text-base whitespace-pre-wrap">
                 {result.reading}

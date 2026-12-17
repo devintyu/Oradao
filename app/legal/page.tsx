@@ -25,7 +25,7 @@ export default function LegalPage() {
         <div className="text-center mb-12">
           <div className="font-noto-sc text-gold text-3xl mb-3">條款</div>
           <h1 className="font-cinzel text-cream text-2xl mb-4">Legal &amp; Disclosure</h1>
-          <p className="text-[rgba(240,232,212,0.55)] text-sm">Last updated: 2025</p>
+          <p className="text-[rgba(240,232,212,0.55)] text-sm">Last updated: December 17, 2026</p>
         </div>
 
         <div className="space-y-8 text-[rgba(240,232,212,0.72)] text-sm leading-relaxed">
@@ -89,6 +89,10 @@ export default function LegalPage() {
             <p>
               All payments are processed securely by Stripe. OraDao does not store payment card information.
             </p>
+            <p className="mt-4">
+              Please review our <Link href="/subscription-terms" className="text-gold hover:text-cream">Subscription &amp; Cancellation Terms</Link> and{' '}
+              <Link href="/refund-policy" className="text-gold hover:text-cream">Refund Policy</Link> for full details.
+            </p>
           </section>
 
           <section className="oracle-card rounded-sm p-6">
@@ -103,6 +107,9 @@ export default function LegalPage() {
             </p>
             <p>
               You may request deletion of your account and all associated data by contacting oracle@oradao.com.
+            </p>
+            <p className="mt-4">
+              See the full <Link href="/privacy" className="text-gold hover:text-cream">Privacy Policy</Link> for information about service providers, retention, international processing, and your choices.
             </p>
           </section>
 
@@ -126,7 +133,7 @@ export default function LegalPage() {
         </div>
 
         <div className="mt-10 text-center text-[rgba(240,232,212,0.35)] text-xs">
-          &copy; 2025 OraDao. All rights reserved.
+          &copy; {new Date().getFullYear()} OraDao. All rights reserved.
         </div>
       </div>
     </div>

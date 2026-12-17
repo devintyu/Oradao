@@ -553,7 +553,6 @@ const VIDEO_CARDS: VideoCardData[] = [
 export default function HomePage() {
   const [showLoading, setShowLoading] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState(false);
-  const [activeCard, setActiveCard] = useState<VideoCardData | null>(null);
 
   useEffect(() => {
     setIsSignedIn(document.cookie.includes('oradao_auth='));
@@ -1092,98 +1091,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section id="testimonials" className="py-24 px-6 border-t border-[rgba(196,152,40,0.1)]" style={{ background: '#0A090F' }}>
-        <div className="max-w-6xl mx-auto">
-
-          {/* Section header */}
-          <div className="text-center mb-16">
-            <div className="font-noto-sc text-jade text-2xl mb-4">真實見證</div>
-            <h2 className="font-cinzel text-cream text-3xl md:text-4xl mb-4">
-              Real Stories of Transformation with OraDao
-            </h2>
-            <p className="text-[rgba(240,232,212,0.65)] max-w-2xl mx-auto leading-relaxed">
-              Seekers who discovered what two ancient systems revealed about their destiny
-            </p>
-          </div>
-
-          {/* COUNTER BAR */}
-          <StatsBar />
-
-          {/* VIDEO CARDS */}
-          <div className="mb-16">
-            <div className="flex gap-5 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible scrollbar-hide snap-x snap-mandatory">
-              {VIDEO_CARDS.map((card) => (
-                <VideoCard key={card.username} card={card} onPlay={() => setActiveCard(card)} />
-              ))}
-            </div>
-          </div>
-
-          {/* Playable video modal */}
-          {activeCard && <VideoModal card={activeCard} onClose={() => setActiveCard(null)} />}
-
-          {/* WRITTEN TESTIMONIALS */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            {[
-              {
-                name: 'Rachel M.',
-                location: 'Portland, OR',
-                bazi: '辛金 Day Master',
-                western: 'Projector · Pisces Moon',
-                quote: "I came for the Human Design stuff and ended up falling deep into Ba Zi. Turns out my Projector strategy of 'wait for the invitation' maps perfectly to my Metal Day Master needing Water timing. OraDao connected those dots instantly. Now I know WHEN my invitations will come.",
-              },
-              {
-                name: 'Daniel T.',
-                location: 'Denver, CO',
-                bazi: '丙火 Day Master',
-                western: 'Manifestor · Leo Sun',
-                quote: "I'd been doing shadow work for two years wondering why certain patterns kept repeating. The Oracle showed me it's a Fire-Water clash in my chart — the shadow isn't psychological, it's elemental. Once I started working with the element instead of against it, the pattern broke in weeks.",
-              },
-              {
-                name: 'Priya S.',
-                location: 'San Francisco, CA',
-                bazi: '戊土 Day Master',
-                western: 'Generator · Virgo Rising',
-                quote: "Kept seeing 444 everywhere and couldn't figure out what to do with it. OraDao decoded it through my chart — stability calling during a Earth-Metal transition year. It told me exactly what action to take. Three weeks later, the job offer materialized. Not a coincidence.",
-              },
-            ].map((t) => (
-              <div
-                key={t.name}
-                className="rounded-r-lg p-6 flex flex-col"
-                style={{
-                  background: '#0F0E1A',
-                  borderLeft: '3px solid #C49828',
-                  borderRadius: '0 8px 8px 0',
-                }}
-              >
-                <div className="text-gold text-sm mb-3">★★★★★</div>
-                <p className="text-[rgba(240,232,212,0.82)] text-sm leading-relaxed italic mb-5 flex-1">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="border-t border-[rgba(196,152,40,0.12)] pt-4">
-                  <div className="text-cream font-semibold text-sm mb-1">{t.name}</div>
-                  <div className="text-[rgba(240,232,212,0.5)] text-xs mb-2">{t.location}</div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <span className="font-noto-sc text-jade text-xs border border-[rgba(61,139,111,0.3)] px-2 py-0.5">
-                      {t.bazi}
-                    </span>
-                    <span className="text-[rgba(240,232,212,0.5)] text-xs border border-[rgba(196,152,40,0.2)] px-2 py-0.5">
-                      {t.western}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Disclaimer */}
-          <p className="text-center text-[rgba(240,232,212,0.3)] text-xs">
-            * Individual results vary. Testimonials represent personal experiences and are not guaranteed outcomes.
-          </p>
-
-        </div>
-      </section>
-
       {/* PRICING */}
       <section className="py-24 px-6 border-t border-[rgba(196,152,40,0.1)]">
         <div className="max-w-5xl mx-auto">
@@ -1289,7 +1196,7 @@ export default function HomePage() {
       {/* FOOTER */}
       <footer className="border-t border-[rgba(196,152,40,0.1)] py-12 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-8 mb-12">
             <div className="md:col-span-2">
               <div className="font-noto-sc text-gold text-2xl mb-2">神諭之道</div>
               <div className="font-cinzel text-cream text-sm mb-4">OraDao — Your Personal Life Navigation System</div>
@@ -1321,6 +1228,15 @@ export default function HomePage() {
                 <li><Link href="/angel-numbers" className="hover:text-gold transition-colors">Angel Numbers Decoded</Link></li>
                 <li><Link href="/manifestation-timing" className="hover:text-gold transition-colors">Manifestation Timing</Link></li>
                 <li><Link href="/chakras-five-elements" className="hover:text-gold transition-colors">Chakras × Elements</Link></li>
+              </ul>
+            </div>
+            <div>
+              <div className="font-cinzel text-cream text-sm mb-4">Legal</div>
+              <ul className="space-y-2 text-[rgba(240,232,212,0.72)] text-sm">
+                <li><Link href="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/refund-policy" className="hover:text-gold transition-colors">Refund Policy</Link></li>
+                <li><Link href="/subscription-terms" className="hover:text-gold transition-colors">Subscription Terms</Link></li>
+                <li><Link href="/legal" className="hover:text-gold transition-colors">Terms &amp; Disclosure</Link></li>
               </ul>
             </div>
           </div>

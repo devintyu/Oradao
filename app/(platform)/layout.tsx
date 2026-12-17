@@ -5,10 +5,18 @@ import { usePathname } from 'next/navigation';
 import { getSupabaseBrowser, setAuthCookie } from '@/lib/supabase/client';
 
 export default function PlatformLayout({ children }: { children: React.ReactNode }) {
-  const [checking, setChecking] = useState(true);
   const pathname = usePathname();
+  const isPublicReading = pathname === '/reading/free';
+  const [checking, setChecking] = useState(!isPublicReading);
 
   useEffect(() => {
+    // The free reading is the public acquisition experience. Visitors should be
+    // able to submit their birth details and see the result before creating an
+    // account; the premium Oracle routes remain protected by the proxy below.
+    if (isPublicReading) {
+      return;
+    }
+
     const supabase = getSupabaseBrowser();
 
     // Check current session
@@ -37,7 +45,7 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
     });
 
     return () => subscription.unsubscribe();
-  }, [pathname]);
+  }, [isPublicReading, pathname]);
 
   if (checking) {
     return (
